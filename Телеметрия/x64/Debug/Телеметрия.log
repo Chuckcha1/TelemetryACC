@@ -1,0 +1,4 @@
+﻿  Проверка источников на наличие зависимостей модуля…
+  Parsers.cpp
+C:\Users\diOc\source\repos\Телеметрия\Телеметрия\Parsers.cpp(177,28): warning C4244: =: преобразование "int32_t" в "float", возможна потеря данных
+  Телеметрия.vcxproj -> C:\Users\diOc\source\repos\Телеметрия\x64\Debug\Телеметрия.exe

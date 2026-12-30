@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Release\\BaseInitializer.obj",
+            "outputs": [
+                "x64\\Release\\BaseInitializer.h_174E14A2CEC8D986.ifc.dt.module.json",
+                "x64\\Release\\BaseInitializer.h_174E14A2CEC8D986.ifc.dt.d.json",
+                "x64\\Release\\BaseInitializer.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\diOc\\source\\repos\\Телеметрия\\Телеметрия\\BaseInitializer.h",
+                    "source-path": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\baseinitializer.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

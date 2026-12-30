@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\BaseParser.h.obj",
+            "outputs": [
+                "C:\\Users\\diOc\\source\\repos\\Телеметрия\\Телеметрия\\x64\\Debug\\vc145.pdb",
+                "x64\\Debug\\",
+                "C:\\Users\\diOc\\source\\repos\\Телеметрия\\Телеметрия\\x64\\Debug\\BaseParser.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "BaseParser.h",
+                    "source-path": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\baseparser.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

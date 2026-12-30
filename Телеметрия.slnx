@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Телеметрия/Телеметрия.vcxproj" Id="88680ccc-d9f3-4c58-8b41-92c41b8eb8ac" />
+</Solution>

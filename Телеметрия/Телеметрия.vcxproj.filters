@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Исходные файлы">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Файлы заголовков">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Файлы ресурсов">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Исходные файлы\Инициализаторы пакетов">
+      <UniqueIdentifier>{c39b235a-2f60-43ec-bb0c-a0387b6db8de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Отправители пакетов">
+      <UniqueIdentifier>{ca43dde4-0b06-45b3-a40d-451008c1234a}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="FileName.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseParser.h">
+      <Filter>Исходные файлы\Инициализаторы пакетов</Filter>
+    </ClCompile>
+    <ClCompile Include="Parsers.h">
+      <Filter>Исходные файлы\Инициализаторы пакетов</Filter>
+    </ClCompile>
+    <ClCompile Include="Parsers.cpp">
+      <Filter>Исходные файлы\Инициализаторы пакетов</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseParser.cpp">
+      <Filter>Исходные файлы\Инициализаторы пакетов</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseSenders.cpp">
+      <Filter>Исходные файлы\Отправители пакетов</Filter>
+    </ClCompile>
+    <ClCompile Include="PackageSenders.cpp">
+      <Filter>Исходные файлы\Отправители пакетов</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PackageInitializerbase" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BaseSenders.h">
+      <Filter>Исходные файлы\Отправители пакетов</Filter>
+    </ClInclude>
+    <ClInclude Include="PackageSenders.h">
+      <Filter>Исходные файлы\Отправители пакетов</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
