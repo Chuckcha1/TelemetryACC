@@ -5,9 +5,6 @@
 #include <map>
 #include <cstdint>
 
-// winsock2.h и stdio.h здесь больше не нужны
-// using namespace std; полностью удален, везде добавлен std::
-
 enum SessionType : uint8_t {
     Practice = 0,
     Qualifying = 4,

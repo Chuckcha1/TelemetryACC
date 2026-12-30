@@ -1,7 +1,7 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\инициализаторы пакетов\\parsers.cpp",
+        "Source": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_initialziers\\parsers.cpp",
         "ProvidedModule": "",
         "Includes": [
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vector",
@@ -130,8 +130,8 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\clocale",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\locale.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\ostream",
-            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\инициализаторы пакетов\\parsers.h",
-            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\инициализаторы пакетов\\baseparser.h",
+            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_initialziers\\parsers.h",
+            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_initialziers\\baseparser.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\string",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\map",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xtree",

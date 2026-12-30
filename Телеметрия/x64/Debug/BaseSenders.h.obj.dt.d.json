@@ -1,7 +1,7 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\basesenders.h",
+        "Source": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_senders\\basesenders.h",
         "ProvidedModule": "",
         "Includes": [
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vector",

@@ -4,7 +4,6 @@
 #include <string>
 #include <cstdint>
 
-// using namespace std; УДАЛЕН. В заголовках пишем std:: явно.
 
 class PackagePreparator {
 public:

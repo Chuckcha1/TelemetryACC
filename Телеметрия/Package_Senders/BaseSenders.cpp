@@ -5,7 +5,7 @@
 
 using namespace std; // В .cpp файле использовать namespace std уже можно и безопасно
 
-// === Реализация PackagePreparator ===
+//PackagePreparator
 
 unsigned char PackagePreparator::cid = 0;
 std::vector<unsigned char> PackagePreparator::sendbuffer;
@@ -30,7 +30,7 @@ void PackagePreparator::BufferInsertString(const string& value) {
     sendbuffer.insert(sendbuffer.end(), value.begin(), value.end());
 }
 
-// === Реализация PackageSender ===
+//PackageSender
 
 PackageSender::PackageSender() : recvbuffer(4096), senderSize(sizeof(sender)), sock(INVALID_SOCKET) {
     pckg.PreparePackage();

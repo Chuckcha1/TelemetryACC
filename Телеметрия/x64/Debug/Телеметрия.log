@@ -5,7 +5,7 @@
   BaseParser.h
   Parsers.h
   BaseParser.cpp
-  FileName.cpp
+  Main.cpp
   BaseSenders.cpp
   PackageSenders.cpp
   Parsers.cpp

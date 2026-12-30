@@ -1,7 +1,7 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\отправители пакетов\\packagesenders.cpp",
+        "Source": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_senders\\packagesenders.cpp",
         "ProvidedModule": "",
         "Includes": [
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vector",
@@ -92,8 +92,8 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\corecrt_memory.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\tuple",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xpolymorphic_allocator.h",
-            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\отправители пакетов\\packagesenders.h",
-            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\отправители пакетов\\basesenders.h",
+            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_senders\\packagesenders.h",
+            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_senders\\basesenders.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\string",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\cctype",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\ctype.h",

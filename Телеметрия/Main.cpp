@@ -46,12 +46,16 @@ int Distribute(PackageSender& sender) {
 			EntryListSender enlistSender;
 			enlistSender.PreparePackage();
 		}
+		case 5:
+			//TRACK_DATA
+
 		case 9: {
-			//UNREGISTER_COMMAND_APPLICATION
-			UnRegPackageReader unRegReader(sender.GetBuffer());
-			unRegReader.Initialize();
-			sender.CloseSocket();
-			return 0;
+			//UNREGISTER_COMMAND_APPLICATION - ЭТО СЕНДЕР!!
+			
+			//UnRegPackageReader unRegReader(sender.GetBuffer());
+			//unRegReader.Initialize();
+			//sender.CloseSocket();
+			//return 0;
 		}
 		case 10: {
 			//REQUEST_ENTRY_LIST

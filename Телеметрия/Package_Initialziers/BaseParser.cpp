@@ -1,7 +1,7 @@
 #include "BaseParser.h"
 #include <cstring> // Для memcpy
 
-using namespace std; // В .cpp использовать безопасно
+using namespace std;
 
 int32_t PackageParser::ReadInt() {
     int32_t value;

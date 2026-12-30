@@ -141,7 +141,7 @@
   <ItemGroup>
     <ClCompile Include="Package_Initialziers\BaseParser.cpp" />
     <ClCompile Include="Package_Initialziers\BaseParser.h" />
-    <ClCompile Include="FileName.cpp" />
+    <ClCompile Include="Main.cpp" />
     <ClCompile Include="Package_Senders\BaseSenders.cpp" />
     <ClCompile Include="Package_Senders\PackageSenders.cpp" />
     <ClCompile Include="Package_Initialziers\Parsers.cpp" />
@@ -153,6 +153,9 @@
   <ItemGroup>
     <ClInclude Include="Package_Senders\BaseSenders.h" />
     <ClInclude Include="Package_Senders\PackageSenders.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="ToInitPackages.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
