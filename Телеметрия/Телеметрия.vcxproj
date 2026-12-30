@@ -148,7 +148,7 @@
     <ClCompile Include="Parsers.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="PackageInitializerbase" />
+    <None Include=".gitignore" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BaseSenders.h" />
