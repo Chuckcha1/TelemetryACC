@@ -11,8 +11,8 @@
             ],
             "provides": [
                 {
-                    "logical-name": "Parsers.h",
-                    "source-path": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\parsers.h",
+                    "logical-name": "Package_Initialziers\\Parsers.h",
+                    "source-path": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_initialziers\\parsers.h",
                     "lookup-method": "absolute"
                 }
             ],

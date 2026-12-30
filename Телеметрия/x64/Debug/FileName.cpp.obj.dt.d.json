@@ -380,13 +380,13 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\math.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vcruntime_startup.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\stop_token",
-            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\baseparser.h",
+            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_initialziers\\baseparser.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\map",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xtree",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xnode_handle.h",
-            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\parsers.h",
-            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\basesenders.h",
-            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\packagesenders.h"
+            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_initialziers\\parsers.h",
+            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_senders\\basesenders.h",
+            "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_senders\\packagesenders.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

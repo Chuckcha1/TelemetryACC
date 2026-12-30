@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\BaseParser.h_ED628A4865664D39.ifc.dt.obj",
+            "outputs": [
+                "x64\\Debug\\BaseParser.h_ED628A4865664D39.ifc.dt.module.json",
+                "x64\\Debug\\BaseParser.h_ED628A4865664D39.ifc.dt.d.json",
+                "x64\\Debug\\BaseParser.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\diOc\\source\\repos\\Телеметрия\\Телеметрия\\Package_Initialziers\\BaseParser.h",
+                    "source-path": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\package_initialziers\\baseparser.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

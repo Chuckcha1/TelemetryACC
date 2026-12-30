@@ -139,20 +139,20 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="BaseParser.cpp" />
-    <ClCompile Include="BaseParser.h" />
+    <ClCompile Include="Package_Initialziers\BaseParser.cpp" />
+    <ClCompile Include="Package_Initialziers\BaseParser.h" />
     <ClCompile Include="FileName.cpp" />
-    <ClCompile Include="BaseSenders.cpp" />
-    <ClCompile Include="PackageSenders.cpp" />
-    <ClCompile Include="Parsers.cpp" />
-    <ClCompile Include="Parsers.h" />
+    <ClCompile Include="Package_Senders\BaseSenders.cpp" />
+    <ClCompile Include="Package_Senders\PackageSenders.cpp" />
+    <ClCompile Include="Package_Initialziers\Parsers.cpp" />
+    <ClCompile Include="Package_Initialziers\Parsers.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="PackageInitializerbase" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BaseSenders.h" />
-    <ClInclude Include="PackageSenders.h" />
+    <ClInclude Include="Package_Senders\BaseSenders.h" />
+    <ClInclude Include="Package_Senders\PackageSenders.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

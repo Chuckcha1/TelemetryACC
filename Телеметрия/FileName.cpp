@@ -5,10 +5,10 @@
 #include <iostream>
 #include <chrono>  // КРИТИЧЕСКИ ВАЖНО: для работы со временем (seconds, milliseconds)
 #include <thread>  // КРИТИЧЕСКИ ВАЖНО: для функции sleep_for
-#include "BaseParser.h"	
-#include "Parsers.h"
-#include "BaseSenders.h"
-#include "PackageSenders.h"
+#include "Package_Initialziers/BaseParser.h"	
+#include "Package_Initialziers/Parsers.h"
+#include "Package_Senders/BaseSenders.h"
+#include "Package_Senders/PackageSenders.h"
 #pragma comment(lib, "ws2_32.lib")
 using namespace std;
 

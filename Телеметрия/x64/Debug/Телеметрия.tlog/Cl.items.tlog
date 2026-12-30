@@ -1,7 +1,7 @@
-C:\Users\diOc\source\repos\Телеметрия\Телеметрия\BaseParser.cpp;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\BaseParser.obj
-C:\Users\diOc\source\repos\Телеметрия\Телеметрия\BaseParser.h;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\BaseParser.h.obj
+C:\Users\diOc\source\repos\Телеметрия\Телеметрия\Package_Initialziers\BaseParser.cpp;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\BaseParser.obj
+C:\Users\diOc\source\repos\Телеметрия\Телеметрия\Package_Initialziers\BaseParser.h;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\BaseParser.h.obj
 C:\Users\diOc\source\repos\Телеметрия\Телеметрия\FileName.cpp;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\FileName.obj
-C:\Users\diOc\source\repos\Телеметрия\Телеметрия\BaseSenders.cpp;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\BaseSenders.obj
-C:\Users\diOc\source\repos\Телеметрия\Телеметрия\PackageSenders.cpp;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\PackageSenders.obj
-C:\Users\diOc\source\repos\Телеметрия\Телеметрия\Parsers.cpp;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\Parsers.obj
-C:\Users\diOc\source\repos\Телеметрия\Телеметрия\Parsers.h;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\Parsers.h.obj
+C:\Users\diOc\source\repos\Телеметрия\Телеметрия\Package_Senders\BaseSenders.cpp;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\BaseSenders.obj
+C:\Users\diOc\source\repos\Телеметрия\Телеметрия\Package_Senders\PackageSenders.cpp;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\PackageSenders.obj
+C:\Users\diOc\source\repos\Телеметрия\Телеметрия\Package_Initialziers\Parsers.cpp;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\Parsers.obj
+C:\Users\diOc\source\repos\Телеметрия\Телеметрия\Package_Initialziers\Parsers.h;C:\Users\diOc\source\repos\Телеметрия\Телеметрия\x64\Debug\Parsers.h.obj
