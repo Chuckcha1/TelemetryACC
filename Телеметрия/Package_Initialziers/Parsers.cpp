@@ -41,14 +41,6 @@ void RegPackageReader::Displayer() {
 uint32_t RegPackageReader::GetConnectionID() const {
 	return ConnectionId;
 }
-//UnRegPackageReader
-UnRegPackageReader::UnRegPackageReader(const vector<uint8_t>& buffer) {
-	recvbuffer = buffer;
-}
-void UnRegPackageReader::Initialize() {
-	MessageType = ReadByte();
-	cout << "Your program has been unregistered. Bye." << endl;
-}
 //RealTimeUpdate
 string RealTimeUpdate::ReadString() {
 	uint16_t length = ReadShort();

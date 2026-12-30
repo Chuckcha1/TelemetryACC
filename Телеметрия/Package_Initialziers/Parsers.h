@@ -18,13 +18,6 @@ public:
 	void Displayer() override;
 	uint32_t GetConnectionID() const;
 };
-class UnRegPackageReader : public PackageParser {
-private:
-	uint8_t MessageType;
-public:
-	UnRegPackageReader(const std::vector<uint8_t>& buffer);
-	void Initialize() override;
-};
 class RealTimeUpdate : public PackageParser {
 private:
 	

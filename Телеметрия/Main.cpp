@@ -48,20 +48,13 @@ int Distribute(PackageSender& sender) {
 		}
 		case 5:
 			//TRACK_DATA
-
-		case 9: {
-			//UNREGISTER_COMMAND_APPLICATION - ЭТО СЕНДЕР!!
-			
-			//UnRegPackageReader unRegReader(sender.GetBuffer());
-			//unRegReader.Initialize();
-			//sender.CloseSocket();
-			//return 0;
-		}
-		case 10: {
-			//REQUEST_ENTRY_LIST
-			
 			return 0;
-		}
+		case 6:
+			//ENTRY_LIST_CAR
+			return 0;
+		case 7:
+			//BROADCASTING_EVENT
+			return 0;
 		default: {
 			cout << "Unknown/empty package. Disrubition halted.";
 			return -1;
@@ -70,26 +63,31 @@ int Distribute(PackageSender& sender) {
 }
 
 int main() {
-	PackageSender sender;
-	sender.Initialize();
-	sender.SendPackage();
-	sender.ReceivePackage();
+	PackagePreparator start_prep;
+	PackageSender distributor(start_prep);
+	distributor.Initialize();
+	distributor.SendPackage();
+	distributor.ReceivePackage();
 	for (int i = 0; i < 20; i++)
 	{
-		printf("%02X ", sender.GetBuffer()[i]);
+		printf("%02X ", distributor.GetBuffer()[i]);
 	}
 	cout << endl;
 	while (true) {
 		//Добавить отправки пакетов с запросами на получение данных и закончить парсеры; Добавить описание InBoundMessageTypes и OutBoundMessageTypes
 		//Закончить перекладывать ебанные файлики - закончено. В будущем можно разделить/переделать BaseParser
-		if (Distribute(sender) == -1) {
+		if (Distribute(distributor) == -1) {
 			return -1;
 		}
-		sender.ReceivePackage();
-		Distribute(sender);
+		distributor.ReceivePackage();
+		Distribute(distributor);
 		std::this_thread::sleep_for(std::chrono::seconds(3));
 		std::system("cls");
 		
 	}
+	distributor.~PackageSender();
+	UnRegPackageSender unreg;
+	PackageSender cls(unreg);
+	cls.SendPackage();
 	return 1;
 }

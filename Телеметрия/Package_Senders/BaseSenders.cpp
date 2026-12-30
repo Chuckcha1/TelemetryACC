@@ -29,11 +29,21 @@ void PackagePreparator::BufferInsertString(const string& value) {
     BufferInsertShort(length);
     sendbuffer.insert(sendbuffer.end(), value.begin(), value.end());
 }
+void PackagePreparator::PreparePackage() {
+    BufferInsertByte(1);
+    BufferInsertByte(4);
+    BufferInsertString("DintyuTelemetry");
+    BufferInsertString("bypass");
+    BufferInsertInt(100);
+    BufferInsertString("");
+}
+
 
 //PackageSender
 
-PackageSender::PackageSender() : recvbuffer(4096), senderSize(sizeof(sender)), sock(INVALID_SOCKET) {
-    pckg.PreparePackage();
+PackageSender::PackageSender(PackagePreparator& pckg) : recvbuffer(4096), senderSize(sizeof(sender)), sock(INVALID_SOCKET) {
+    pckg_ = pckg;
+    pckg_.PreparePackage();
 }
 
 void PackageSender::Initialize() {
@@ -50,15 +60,15 @@ void PackageSender::Initialize() {
 }
 
 void PackageSender::SendPackage() {
-    if (sendto(sock, reinterpret_cast<const char*>(pckg.GetBuffer().data()),
-        static_cast<int>(pckg.GetBuffer().size()), 0,
+    if (sendto(sock, reinterpret_cast<const char*>(pckg_.GetBuffer().data()),
+        static_cast<int>(pckg_.GetBuffer().size()), 0,
         reinterpret_cast<sockaddr*>(&server), sizeof(server)) < 0) {
-        cout << "Failed to send package. " << WSAGetLastError() << endl;
+        cout << "Failed to send starting package. " << WSAGetLastError() << endl;
         closesocket(sock);
         WSACleanup();
         return;
     }
-    cout << "Suceeded to send package..." << endl;
+    cout << "Suceeded to send starting package..." << endl;
 }
 
 void PackageSender::ReceivePackage() {
@@ -66,12 +76,12 @@ void PackageSender::ReceivePackage() {
         static_cast<int>(recvbuffer.size()), 0,
         reinterpret_cast<sockaddr*>(&sender), &senderSize);
     if (bytesReceived < 0) {
-        cout << "Failed to fetch. " << WSAGetLastError() << endl;
+        cout << "Failed to fetch reg application." << WSAGetLastError() << endl;
         closesocket(sock);
         WSACleanup();
         return;
     }
-    cout << "Suceeded to fetch..." << endl;
+    cout << "Suceeded to fetch reg application..." << endl;
 }
 
 void PackageSender::CloseSocket() {

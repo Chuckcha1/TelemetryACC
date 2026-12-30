@@ -10,5 +10,10 @@ private:
 public:
 	EntryListSender();
 	void PreparePackage() override;
-	void BufferInsertByte(uint8_t value);
+};
+class UnRegPackageSender : public PackagePreparator {
+private:
+	uint8_t MessageType;
+public:
+	void PreparePackage() override;
 };

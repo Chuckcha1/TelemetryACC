@@ -1,14 +1,14 @@
 ﻿  Проверка источников на наличие зависимостей модуля…
-  Parsers.h
   BaseParser.h
+  Parsers.h
   Компиляция…
-  BaseParser.h
   Parsers.h
+  BaseParser.h
   BaseParser.cpp
   Main.cpp
   BaseSenders.cpp
   PackageSenders.cpp
   Parsers.cpp
-C:\Users\diOc\source\repos\Телеметрия\Телеметрия\Package_Initialziers\Parsers.cpp(177,28): warning C4244: =: преобразование "int32_t" в "float", возможна потеря данных
+C:\Users\diOc\source\repos\Телеметрия\Телеметрия\Package_Initialziers\Parsers.cpp(169,28): warning C4244: =: преобразование "int32_t" в "float", возможна потеря данных
   Создание кода...
   Телеметрия.vcxproj -> C:\Users\diOc\source\repos\Телеметрия\x64\Debug\Телеметрия.exe

@@ -17,6 +17,8 @@ public:
     const std::vector<uint8_t>& GetBuffer() const { return sendbuffer; }
     void SetConnectionID(uint8_t conID) { cid = conID; }
 
+    PackagePreparator() = default;
+    ~PackagePreparator() = default;
 protected:
     static std::vector<uint8_t> sendbuffer;
     static uint8_t cid;
@@ -32,12 +34,12 @@ private:
     std::vector<uint8_t> recvbuffer;
     int senderSize;
     SOCKET sock;
-    PackagePreparator pckg;
+    PackagePreparator pckg_;
 
 public:
     int bytesReceived = 0;
 
-    PackageSender();
+    PackageSender(PackagePreparator& pckg);
     ~PackageSender() = default;
     const std::vector<uint8_t>& GetBuffer() const { return recvbuffer; }
 
