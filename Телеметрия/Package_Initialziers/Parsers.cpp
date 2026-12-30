@@ -38,7 +38,7 @@ void RegPackageReader::Displayer() {
 	cout << "Connection succeeded" << endl;
 	cout << "IsReadOnly: " << static_cast<int>(IsReadOnly) << endl;
 }
-uint32_t RegPackageReader::GetConnectionID() const {
+uint32_t RegPackageReader::GetConnectionID(){
 	return ConnectionId;
 }
 //RealTimeUpdate
@@ -143,7 +143,7 @@ void RealTimeCarUpdate::Displayer() {
 	cout << "Laps stats are to be parsed." << endl;
 }
 //EntryListReader
-int32_t EntryListReader::connectionId = 0;
+int32_t EntryListReader::connectionId = RegPackageReader::GetConnectionID();
 
 EntryListReader::EntryListReader(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
@@ -151,9 +151,11 @@ EntryListReader::EntryListReader(const vector<uint8_t>& buffer) {
 void EntryListReader::Initialize() {
 	connectionId = ReadInt();
 	CarEntryCount = ReadUShort();
-}
-int EntryListReader::GetCarEntryCount() const {
-	return CarEntryCount;
+	if (CarEntryCount > 0) {
+		for (uint16_t i = 0; i < CarEntryCount; i++) {
+			Cars.push_back(CarInfo{ .CarIndex = ReadUShort() });
+		}
+	}
 }
 //TrackDataReader
 TrackDataReader::TrackDataReader(const std::vector<uint8_t>& buffer) {
@@ -190,4 +192,19 @@ TrackData TrackDataReader::ReadTrackData() {
 void TrackDataReader::Initialize() {
 	cid = ReadInt();
 	data = ReadTrackData();
+}
+//EntryListCarReader
+EntryListCarReader::EntryListCarReader(const vector<uint8_t>& buffer) {
+	recvbuffer = buffer;
+}
+void EntryListCarReader::Initialize() {
+	carId = ReadUShort();
+	auto it = std::ranges::find_if(Cars, [this](const CarInfo& car) { return car.CarIndex == this->carId; }); //Находит в векторе Cars машину, 
+	short index = it->CarIndex;																				  //имеющую данный carId. Работает по принципу, 
+	Cars[index].CarModelType = ReadByte();																	  //схожему с FirstOrDefault
+	Cars[index].TeamName = ReadString();
+	Cars[index].RaceNumber = ReadInt();
+	Cars[index].CupCategory = ReadByte();
+	Cars[index].CurrentDriverIndex = ReadByte();
+	Cars[index].Nationality = (Nationalities)ReadUShort();
 }

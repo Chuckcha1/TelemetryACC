@@ -5,7 +5,7 @@
 class RegPackageReader : public PackageParser {
 private:
 	uint8_t Messagetype;
-	uint32_t ConnectionId;
+	static uint32_t ConnectionId;
 	uint8_t ConnectionSuccess;
 	uint8_t IsReadOnly;
 	std::string ErrorMessage;
@@ -16,7 +16,7 @@ public:
 	void Initialize() override;
 	int ConnectionChecker() override;
 	void Displayer() override;
-	uint32_t GetConnectionID() const;
+	static uint32_t GetConnectionID();
 };
 class RealTimeUpdate : public PackageParser {
 private:
@@ -82,15 +82,6 @@ public:
 	void Initialize() override;
 	void Displayer() override;
 };
-class EntryListReader : public PackageParser {
-private:
-	static int32_t connectionId;
-	uint16_t CarEntryCount;
-public:
-	EntryListReader(const std::vector<uint8_t>& buffer);
-	void Initialize() override;
-	int GetCarEntryCount() const;
-};
 class TrackDataReader : PackageParser {
 private:
 	uint32_t cid;
@@ -99,4 +90,25 @@ public:
 	TrackDataReader(const std::vector<uint8_t>& buffer);
 	void Initialize() override;
 	TrackData ReadTrackData();
+};
+class EntryListReader : public PackageParser {
+private:
+	static int32_t connectionId;
+	uint16_t CarEntryCount;
+public:
+	static std::vector<CarInfo> Cars;
+	EntryListReader(const std::vector<uint8_t>& buffer);
+	void Initialize() override;
+	static std::vector<CarInfo> GetCars() { return Cars; }
+};
+class EntryListCarReader : PackageParser {
+private:
+	uint16_t carId;
+	CarInfo carInfo;
+	uint8_t DriversOnCarCount;
+	std::vector<DriverInfo> Drivers;
+	std::vector<CarInfo> Cars = EntryListReader::GetCars();
+public:
+	EntryListCarReader(const std::vector<uint8_t>& buffer);
+	void Initialize() override;
 };

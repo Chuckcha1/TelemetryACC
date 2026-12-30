@@ -18,7 +18,7 @@ public:
     void SetConnectionID(uint8_t conID) { cid = conID; }
 
     PackagePreparator() = default;
-    ~PackagePreparator() = default;
+    virtual ~PackagePreparator() = default;
 protected:
     static std::vector<uint8_t> sendbuffer;
     static uint8_t cid;

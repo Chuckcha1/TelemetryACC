@@ -25,6 +25,8 @@ int Distribute(PackageSender& sender) {
 			PackagePreparator preparator;
 			preparator.SetConnectionID(regReader.GetConnectionID());
 			regReader.Displayer();
+			regReader.~RegPackageReader();
+			preparator.~PackagePreparator();
 			return 0;
 		}
 		case 2: {
@@ -32,6 +34,7 @@ int Distribute(PackageSender& sender) {
 			RealTimeUpdate realTimeUpdate(sender.GetBuffer());
 			realTimeUpdate.Initialize();
 			realTimeUpdate.Displayer();
+			realTimeUpdate.~RealTimeUpdate();
 			return 0;
 		}
 		case 3: {
@@ -39,12 +42,14 @@ int Distribute(PackageSender& sender) {
 			RealTimeCarUpdate realTimeCarUpdate(sender.GetBuffer());
 			realTimeCarUpdate.Initialize();
 			realTimeCarUpdate.Displayer();
+			realTimeCarUpdate.~RealTimeCarUpdate();
 			return 0;
 		}
 		case 4: {
 			//ENTRY_LIST
-			EntryListSender enlistSender;
-			enlistSender.PreparePackage();
+			EntryListReader entryListReader(sender.GetBuffer());
+			entryListReader.Initialize();
+			
 		}
 		case 5:
 			//TRACK_DATA
