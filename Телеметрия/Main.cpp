@@ -45,17 +45,23 @@ int Distribute(PackageSender& sender) {
 			//ENTRY_LIST
 			EntryListReader entryListReader(sender.GetBuffer());
 			entryListReader.Initialize();
-			
 		}
-		case 5:
+		case 5: {
 			//TRACK_DATA
+			TrackDataReader trackDataReader(sender.GetBuffer());
+			trackDataReader.Initialize();
 			return 0;
-		case 6:
+		}
+		case 6: {
 			//ENTRY_LIST_CAR
+			EntryListCarReader entryListCarReader(sender.GetBuffer());
+			entryListCarReader.Initialize();
 			return 0;
-		case 7:
+		}
+		case 7: {
 			//BROADCASTING_EVENT
 			return 0;
+		}
 		default: {
 			cout << "Unknown/empty package. Disrubition halted.";
 			return -1;

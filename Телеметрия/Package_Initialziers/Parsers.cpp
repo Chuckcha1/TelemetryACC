@@ -4,6 +4,8 @@
 #pragma comment(lib, "ws2_32.lib")
 using namespace std;
 //RegPackageReader
+uint32_t RegPackageReader::ConnectionId = 0;
+
 string RegPackageReader::ReadString() {
 	uint16_t length = ReadShort();
 	string value(
@@ -155,7 +157,7 @@ TrackData TrackDataReader::ReadTrackData() {
 
 	data.TrackName = ReadString();
 	data.TrackID = ReadInt();
-	data.TrackMeters = ReadInt();
+	data.TrackMeters = ReadFloat();
 	data.TrackMeters = data.TrackMeters > 0 ? data.TrackMeters : -1;
 	CameraSetCount = ReadByte();
 	for (uint8_t i = 0; i < CameraSetCount; i++) {
@@ -184,6 +186,7 @@ void TrackDataReader::Initialize() {
 
 //EntryListReader
 int32_t EntryListReader::connectionId = RegPackageReader::GetConnectionID();
+std::vector<CarInfo> EntryListReader::Cars;
 
 EntryListReader::EntryListReader(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
@@ -211,7 +214,18 @@ void EntryListCarReader::Initialize() {
 	it->CarModelType = ReadByte();																				               //имеющую данный carId. Работает по принципу, 
 	it->TeamName = ReadString();																							   //схожему с FirstOrDefault
 	it->RaceNumber = ReadInt();
-	it->CupCategory = ReadByte();
+	it->CupCategory = ReadByte(); // Cup: Overall/Pro = 0, ProAm = 1, Am = 2, Silver = 3, National = 4
 	it->CurrentDriverIndex = ReadByte();
 	it->Nationality = (Nationalities)ReadUShort();
+
+	DriversOnCarCount = ReadByte();
+	for (uint8_t i = 0; i < DriversOnCarCount; i++) {
+		DriverInfo driver;
+		driver.FirstName = ReadString();
+		driver.LastName = ReadString();
+		driver.ShortName = ReadString();
+		driver.Category = (DriverCategories)ReadByte(); // Platinum = 3, Gold = 2, Silver = 1, Bronze = 0
+		driver.DrNationality = (Nationalities)ReadUShort();
+		Drivers.push_back(driver);
+	}
 }

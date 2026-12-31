@@ -5,12 +5,12 @@ c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\v
 \\?\c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\basesenders.obj
 \\?\c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\main.obj
 \\?\c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\baseparser.obj
-c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\baseparser.h.ifc
-c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\baseparser.h.ifc.d.json
-\\?\c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\baseparser.h.obj
 c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\parsers.h.ifc
 c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\parsers.h.ifc.d.json
 \\?\c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\parsers.h.obj
+c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\baseparser.h.ifc
+c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\baseparser.h.ifc.d.json
+\\?\c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\baseparser.h.obj
 c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\parsers.h.module.json
 c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\baseparser.h.module.json
 c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\baseparser.h.obj
@@ -32,7 +32,7 @@ c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\�
 c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\телеметрия.tlog\link-rc.write.1.tlog
 c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\телеметрия.tlog\link.command.1.tlog
 c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\телеметрия.tlog\link.read.1.tlog
-c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\телеметрия.tlog\link.read.3.tlog
+c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\телеметрия.tlog\link.read.2.tlog
 c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\телеметрия.tlog\link.write.1.tlog
 c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\телеметрия_md.tlog\cl.command.1.tlog
 c:\users\dioc\source\repos\телеметрия\телеметрия\x64\debug\телеметрия_md.tlog\microsoft.build.cpptasks.cl.read.1.tlog
