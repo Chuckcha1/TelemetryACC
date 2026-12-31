@@ -156,7 +156,7 @@ struct DriverInfo {
 };
 struct TrackData {
 public:
-    std::string TrackName = 0;
+	std::string TrackName{};
     int TrackID = 0;
     float TrackMeters = 0;
     std::map<std::string, std::vector<std::string>> CameraSets;

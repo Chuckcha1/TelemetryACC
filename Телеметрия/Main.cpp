@@ -83,7 +83,8 @@ int main() {
 	cout << endl;
 	while (true) {
 
-		distributor.ReceivePackage();
+		if (!distributor.ReceivePackage())
+			return -1;
 		if (Distribute(distributor) == -1) {
 			return -1;
 		}

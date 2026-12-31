@@ -69,7 +69,7 @@ void PackageSender::SendPackage() {
     cout << "Suceeded to send package..." << endl;
 }
 
-void PackageSender::ReceivePackage() {
+bool PackageSender::ReceivePackage() {
 
     recvbuffer.resize(4096);
 
@@ -80,10 +80,11 @@ void PackageSender::ReceivePackage() {
         cout << "Failed to fetch." << WSAGetLastError() << endl;
         closesocket(sock);
         WSACleanup();
-        return;
+        return false;
     }
     recvbuffer.resize(bytesReceived);
     cout << "Suceeded to fetch..." << endl;
+    return true;
 }
 
 void PackageSender::CloseSocket() {

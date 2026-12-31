@@ -1,48 +1,73 @@
 #include "BaseParser.h"
 #include <cstring> // Для memcpy
+#include <stdexcept>
 
 using namespace std;
 
 int32_t PackageParser::ReadInt() {
     int32_t value;
-    std::memcpy(&value, recvbuffer.data() + position, sizeof(value));
+    if (position > recvbuffer.size() || sizeof(value) > recvbuffer.size() - position)
+    {
+        throw std::runtime_error("Attempt to read past the end of package buffer!");
+    }
+    memcpy(&value, recvbuffer.data() + position, sizeof(value));
+    
     position += sizeof(value);
     return value;
 }
 
 int8_t PackageParser::ReadByte() {
     int8_t value;
-    std::memcpy(&value, recvbuffer.data() + position, sizeof(value));
+    if (position > recvbuffer.size() || sizeof(value) > recvbuffer.size() - position)
+    {
+        throw std::runtime_error("Attempt to read past the end of package buffer!");
+    }
+    memcpy(&value, recvbuffer.data() + position, sizeof(value));
     position += sizeof(value);
     return value;
 }
 
 int16_t PackageParser::ReadShort() {
     int16_t value;
-    std::memcpy(&value, recvbuffer.data() + position, sizeof(value));
+    if (position > recvbuffer.size() || sizeof(value) > recvbuffer.size() - position)
+    {
+        throw std::runtime_error("Attempt to read past the end of package buffer!");
+    }
+    memcpy(&value, recvbuffer.data() + position, sizeof(value));
     position += sizeof(value);
     return value;
 }
 
 uint16_t PackageParser::ReadUShort() {
     uint16_t value;
-    std::memcpy(&value, recvbuffer.data() + position, sizeof(value));
+    if (position > recvbuffer.size() || sizeof(value) > recvbuffer.size() - position)
+    {
+        throw std::runtime_error("Attempt to read past the end of package buffer!");
+    }
+    memcpy(&value, recvbuffer.data() + position, sizeof(value));
     position += sizeof(value);
     return value;
 }
 
 float PackageParser::ReadFloat() {
     float value;
-    std::memcpy(&value, recvbuffer.data() + position, sizeof(value));
+    if (position > recvbuffer.size() || sizeof(value) > recvbuffer.size() - position)
+    {
+        throw std::runtime_error("Attempt to read past the end of package buffer!");
+    }
+    memcpy(&value, recvbuffer.data() + position, sizeof(value));
     position += sizeof(value);
     return value;
 }
 
-std::string PackageParser::ReadString()
+string PackageParser::ReadString()
 {
     uint16_t length = ReadUShort();
-
-    std::string value(
+    if (position > recvbuffer.size() || length > recvbuffer.size() - position)
+    {
+        throw std::runtime_error("Attempt to read past the end of package buffer!");
+    }
+    string value(
         recvbuffer.begin() + position,
         recvbuffer.begin() + position + length
     );
@@ -76,12 +101,10 @@ LapInfo PackageParser::ReadLap() {
     else
         lap.Type = Regular;
 
-    // Заполнение недостающих сплитов
     while (lap.Splits.size() < 3) {
         lap.Splits.push_back(-1);
     }
 
-    // Замена Int32.Max (2147483647) на пустые значения
     for (size_t i = 0; i < lap.Splits.size(); i++) {
         if (lap.Splits[i] == 2147483647) {
             lap.Splits[i] = -1;

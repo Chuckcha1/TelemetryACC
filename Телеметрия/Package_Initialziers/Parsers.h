@@ -27,6 +27,9 @@ private:
 	float SessionTime;
 	float SessionEndTime;
 
+	Phase phase;
+	SessionType session;
+
 	uint32_t FocusedCarIndex;
 
 	// Меню/Камера:
@@ -72,6 +75,7 @@ private:
 	float WorldPosY;
 	float Yaw;
 	float SplinePosition;
+	CarLocation location;
 	LapInfo BestSessionLap;
 	LapInfo LastLap;
 	LapInfo CurrentLap;

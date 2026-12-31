@@ -40,8 +40,8 @@ void RealTimeUpdate::Initialize() {
 	recvbuffer.erase(recvbuffer.begin());
 	EventIndex = ReadShort();
 	SessionIndex = ReadShort();
-	SessionType session = static_cast<SessionType>(ReadByte());
-	Phase phase = static_cast<Phase>(ReadByte());
+	this->session = static_cast<SessionType>(ReadByte());
+	this->phase = static_cast<Phase>(ReadByte());
 	SessionTime = ReadFloat();
 	SessionEndTime = ReadFloat();
 	FocusedCarIndex = ReadInt();
@@ -100,7 +100,7 @@ void RealTimeCarUpdate::Initialize() {
 	WorldPosX = ReadFloat();
 	WorldPosY = ReadFloat();
 	Yaw = ReadFloat();
-	CarLocation location = static_cast<CarLocation>(ReadByte());
+	this->location = static_cast<CarLocation>(ReadByte());
 	Kmh = ReadUShort();
 	Position = ReadUShort();
 	CupPosition = ReadUShort();
@@ -108,9 +108,9 @@ void RealTimeCarUpdate::Initialize() {
 	SplinePosition = ReadFloat();
 	Laps = ReadShort();
 	Delta = ReadInt();
-	LapInfo BestSessionLap = ReadLap();
-	LapInfo LastLap = ReadLap();
-	LapInfo CurrentLap = ReadLap();
+	this->BestSessionLap = ReadLap();
+	this->LastLap = ReadLap();
+	this->CurrentLap = ReadLap();
 }
 void RealTimeCarUpdate::Displayer() {
 	cout << "============== CAR/DRIVER INFO ==============" << endl;

@@ -45,6 +45,6 @@ public:
 
     void Initialize();
     void SendPackage();
-    void ReceivePackage();
+    bool ReceivePackage();
     void CloseSocket();
 };
