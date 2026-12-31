@@ -11,7 +11,6 @@ private:
 	std::string ErrorMessage;
 
 public:
-	std::string ReadString() override;
 	RegPackageReader(const std::vector<uint8_t>& buffer);
 	void Initialize() override;
 	int ConnectionChecker() override;
@@ -106,7 +105,6 @@ private:
 	uint16_t carId;
 	CarInfo carInfo;
 	uint8_t DriversOnCarCount;
-	std::vector<DriverInfo> Drivers;
 public:
 	EntryListCarReader(const std::vector<uint8_t>& buffer);
 	void Initialize() override;

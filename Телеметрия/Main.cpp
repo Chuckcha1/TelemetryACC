@@ -45,6 +45,7 @@ int Distribute(PackageSender& sender) {
 			//ENTRY_LIST
 			EntryListReader entryListReader(sender.GetBuffer());
 			entryListReader.Initialize();
+			return 0;
 		}
 		case 5: {
 			//TRACK_DATA
@@ -81,10 +82,12 @@ int main() {
 	}*/
 	cout << endl;
 	while (true) {
+
+		distributor.ReceivePackage();
 		if (Distribute(distributor) == -1) {
 			return -1;
 		}
-		distributor.ReceivePackage();
+		
 		Distribute(distributor);
 		std::this_thread::sleep_for(std::chrono::seconds(3));
 		std::system("cls");

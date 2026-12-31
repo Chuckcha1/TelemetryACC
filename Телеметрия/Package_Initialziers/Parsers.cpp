@@ -6,16 +6,8 @@ using namespace std;
 //RegPackageReader
 uint32_t RegPackageReader::ConnectionId = 0;
 
-string RegPackageReader::ReadString() {
-	uint16_t length = ReadShort();
-	string value(
-		recvbuffer.begin() + 6, recvbuffer.end());
-
-	return value;
-}
 RegPackageReader::RegPackageReader(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
-	Initialize();
 }
 void RegPackageReader::Initialize() {
 	position = 0;
@@ -44,14 +36,6 @@ uint32_t RegPackageReader::GetConnectionID(){
 	return ConnectionId;
 }
 //RealTimeUpdate
-string RealTimeUpdate::ReadString() {
-	uint16_t length = ReadShort();
-	string value(
-		recvbuffer.begin() + position,
-		recvbuffer.begin() + position + length);
-	position += length + 1;
-	return value;
-}
 void RealTimeUpdate::Initialize() {
 	recvbuffer.erase(recvbuffer.begin());
 	EventIndex = ReadShort();
@@ -210,14 +194,21 @@ void EntryListCarReader::Initialize() {
 	recvbuffer.erase(recvbuffer.begin()); 
 	
 	carId = ReadUShort();
-	auto it = std::ranges::find_if(EntryListReader::Cars, [this](const CarInfo& car) { return car.CarIndex == this->carId; }); //Находит в векторе Cars машину, 
-	it->CarModelType = ReadByte();																				               //имеющую данный carId. Работает по принципу, 
-	it->TeamName = ReadString();																							   //схожему с FirstOrDefault
+
+	//Находит в векторе Cars машину, имеющую данный carId. Работает по принципу, схожему с FirstOrDefault(). Возвращает it = EntryListReader::Cars.end() в случае неудачи
+	auto it = std::ranges::find_if(EntryListReader::Cars, [this](const CarInfo& car) { return car.CarIndex == this->carId; });  
+	if (it == EntryListReader::Cars.end()) {
+		return;
+	}
+
+	it->CarModelType = ReadByte();																				               
+	it->TeamName = ReadString();																							   
 	it->RaceNumber = ReadInt();
 	it->CupCategory = ReadByte(); // Cup: Overall/Pro = 0, ProAm = 1, Am = 2, Silver = 3, National = 4
 	it->CurrentDriverIndex = ReadByte();
 	it->Nationality = (Nationalities)ReadUShort();
 
+	it->Drivers.clear(); //Чтобы не дублировать пилотов
 	DriversOnCarCount = ReadByte();
 	for (uint8_t i = 0; i < DriversOnCarCount; i++) {
 		DriverInfo driver;
@@ -226,6 +217,6 @@ void EntryListCarReader::Initialize() {
 		driver.ShortName = ReadString();
 		driver.Category = (DriverCategories)ReadByte(); // Platinum = 3, Gold = 2, Silver = 1, Bronze = 0
 		driver.DrNationality = (Nationalities)ReadUShort();
-		Drivers.push_back(driver);
+		it->Drivers.push_back(driver);
 	}
 }

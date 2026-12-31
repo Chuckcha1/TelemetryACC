@@ -38,6 +38,20 @@ float PackageParser::ReadFloat() {
     return value;
 }
 
+std::string PackageParser::ReadString()
+{
+    uint16_t length = ReadUShort();
+
+    std::string value(
+        recvbuffer.begin() + position,
+        recvbuffer.begin() + position + length
+    );
+
+    position += length;
+
+    return value;
+}
+
 LapInfo PackageParser::ReadLap() {
     LapInfo lap;
     lap.LapTimeMs = ReadInt();

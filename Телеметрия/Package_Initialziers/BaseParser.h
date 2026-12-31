@@ -190,8 +190,8 @@ public:
     uint16_t ReadUShort();
     float ReadFloat();
     LapInfo ReadLap();
-
-    virtual std::string ReadString() { return ""; }
+	std::string ReadString();
+    
     virtual void Initialize() {}
     virtual int ConnectionChecker() { return 0; }
     virtual void Displayer() {}
