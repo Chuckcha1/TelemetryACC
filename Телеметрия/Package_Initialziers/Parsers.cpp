@@ -51,6 +51,7 @@ string RealTimeUpdate::ReadString() {
 	return value;
 }
 void RealTimeUpdate::Initialize() {
+	recvbuffer.erase(recvbuffer.begin());
 	EventIndex = ReadShort();
 	SessionIndex = ReadShort();
 	SessionType session = static_cast<SessionType>(ReadByte());
@@ -105,6 +106,7 @@ RealTimeCarUpdate::RealTimeCarUpdate(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
 }
 void RealTimeCarUpdate::Initialize() {
+	recvbuffer.erase(recvbuffer.begin());
 	CarIndex = ReadUShort();
 	DriverIndex = ReadUShort();
 	DriverCount = ReadByte();
@@ -142,21 +144,6 @@ void RealTimeCarUpdate::Displayer() {
 	cout << "Delta: " << Delta << endl;
 	cout << "Laps stats are to be parsed." << endl;
 }
-//EntryListReader
-int32_t EntryListReader::connectionId = RegPackageReader::GetConnectionID();
-
-EntryListReader::EntryListReader(const vector<uint8_t>& buffer) {
-	recvbuffer = buffer;
-}
-void EntryListReader::Initialize() {
-	connectionId = ReadInt();
-	CarEntryCount = ReadUShort();
-	if (CarEntryCount > 0) {
-		for (uint16_t i = 0; i < CarEntryCount; i++) {
-			Cars.push_back(CarInfo{ .CarIndex = ReadUShort() });
-		}
-	}
-}
 //TrackDataReader
 TrackDataReader::TrackDataReader(const std::vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
@@ -190,21 +177,41 @@ TrackData TrackDataReader::ReadTrackData() {
 	return data;
 }
 void TrackDataReader::Initialize() {
+	recvbuffer.erase(recvbuffer.begin());
 	cid = ReadInt();
 	data = ReadTrackData();
+}
+
+//EntryListReader
+int32_t EntryListReader::connectionId = RegPackageReader::GetConnectionID();
+
+EntryListReader::EntryListReader(const vector<uint8_t>& buffer) {
+	recvbuffer = buffer;
+}
+void EntryListReader::Initialize() {
+	recvbuffer.erase(recvbuffer.begin());
+	connectionId = ReadInt();
+	CarEntryCount = ReadUShort();
+	if (CarEntryCount > 0) {
+		for (uint16_t i = 0; i < CarEntryCount; i++) {
+			Cars.push_back(CarInfo{ .CarIndex = ReadUShort() });
+		}
+	}
 }
 //EntryListCarReader
 EntryListCarReader::EntryListCarReader(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
 }
 void EntryListCarReader::Initialize() {
+	// Эта строка нужна, так как первый байт уже считывается дистрибьютером, но в инициализаторе все еще учитывается, что приводит к сдвигу данных
+	recvbuffer.erase(recvbuffer.begin()); 
+	
 	carId = ReadUShort();
-	auto it = std::ranges::find_if(Cars, [this](const CarInfo& car) { return car.CarIndex == this->carId; }); //Находит в векторе Cars машину, 
-	short index = it->CarIndex;																				  //имеющую данный carId. Работает по принципу, 
-	Cars[index].CarModelType = ReadByte();																	  //схожему с FirstOrDefault
-	Cars[index].TeamName = ReadString();
-	Cars[index].RaceNumber = ReadInt();
-	Cars[index].CupCategory = ReadByte();
-	Cars[index].CurrentDriverIndex = ReadByte();
-	Cars[index].Nationality = (Nationalities)ReadUShort();
+	auto it = std::ranges::find_if(EntryListReader::Cars, [this](const CarInfo& car) { return car.CarIndex == this->carId; }); //Находит в векторе Cars машину, 
+	it->CarModelType = ReadByte();																				               //имеющую данный carId. Работает по принципу, 
+	it->TeamName = ReadString();																							   //схожему с FirstOrDefault
+	it->RaceNumber = ReadInt();
+	it->CupCategory = ReadByte();
+	it->CurrentDriverIndex = ReadByte();
+	it->Nationality = (Nationalities)ReadUShort();
 }

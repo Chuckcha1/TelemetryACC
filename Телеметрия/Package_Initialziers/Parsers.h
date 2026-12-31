@@ -107,7 +107,6 @@ private:
 	CarInfo carInfo;
 	uint8_t DriversOnCarCount;
 	std::vector<DriverInfo> Drivers;
-	std::vector<CarInfo> Cars = EntryListReader::GetCars();
 public:
 	EntryListCarReader(const std::vector<uint8_t>& buffer);
 	void Initialize() override;

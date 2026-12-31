@@ -25,8 +25,6 @@ int Distribute(PackageSender& sender) {
 			PackagePreparator preparator;
 			preparator.SetConnectionID(regReader.GetConnectionID());
 			regReader.Displayer();
-			regReader.~RegPackageReader();
-			preparator.~PackagePreparator();
 			return 0;
 		}
 		case 2: {
@@ -34,7 +32,6 @@ int Distribute(PackageSender& sender) {
 			RealTimeUpdate realTimeUpdate(sender.GetBuffer());
 			realTimeUpdate.Initialize();
 			realTimeUpdate.Displayer();
-			realTimeUpdate.~RealTimeUpdate();
 			return 0;
 		}
 		case 3: {
@@ -42,7 +39,6 @@ int Distribute(PackageSender& sender) {
 			RealTimeCarUpdate realTimeCarUpdate(sender.GetBuffer());
 			realTimeCarUpdate.Initialize();
 			realTimeCarUpdate.Displayer();
-			realTimeCarUpdate.~RealTimeCarUpdate();
 			return 0;
 		}
 		case 4: {
@@ -71,16 +67,14 @@ int main() {
 	PackagePreparator start_prep;
 	PackageSender distributor(start_prep);
 	distributor.Initialize();
-	distributor.SendPackage();
+	distributor.SendPackage();/*
 	distributor.ReceivePackage();
 	for (int i = 0; i < 20; i++)
 	{
 		printf("%02X ", distributor.GetBuffer()[i]);
-	}
+	}*/
 	cout << endl;
 	while (true) {
-		//Добавить отправки пакетов с запросами на получение данных и закончить парсеры; Добавить описание InBoundMessageTypes и OutBoundMessageTypes
-		//Закончить перекладывать ебанные файлики - закончено. В будущем можно разделить/переделать BaseParser
 		if (Distribute(distributor) == -1) {
 			return -1;
 		}
