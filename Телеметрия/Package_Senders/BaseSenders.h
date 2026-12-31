@@ -20,7 +20,7 @@ public:
     PackagePreparator() = default;
     virtual ~PackagePreparator() = default;
 protected:
-    static std::vector<uint8_t> sendbuffer;
+    std::vector<uint8_t> sendbuffer;
     static uint8_t cid;
 };
 
@@ -34,7 +34,7 @@ private:
     std::vector<uint8_t> recvbuffer;
     int senderSize;
     SOCKET sock;
-    PackagePreparator pckg_;
+    PackagePreparator& pckg_;
 
 public:
     int bytesReceived = 0;

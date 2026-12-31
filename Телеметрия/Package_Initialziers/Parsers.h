@@ -53,7 +53,6 @@ private:
 	LapInfo BestSessionLap;
 public:
 	RealTimeUpdate(const std::vector<uint8_t>& buffer);
-	std::string ReadString() override;
 	void Initialize() override;
 	void Displayer() override;
 };

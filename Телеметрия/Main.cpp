@@ -87,10 +87,8 @@ int main() {
 		if (Distribute(distributor) == -1) {
 			return -1;
 		}
-		
-		Distribute(distributor);
-		std::this_thread::sleep_for(std::chrono::seconds(3));
-		std::system("cls");
+		this_thread::sleep_for(std::chrono::seconds(3));
+		system("cls");
 		
 	}
 	distributor.~PackageSender();

@@ -8,7 +8,6 @@ using namespace std; // В .cpp файле использовать namespace st
 //PackagePreparator
 
 unsigned char PackagePreparator::cid = 0;
-std::vector<unsigned char> PackagePreparator::sendbuffer;
 
 void PackagePreparator::BufferInsertInt(int value) {
     sendbuffer.insert(sendbuffer.end(), reinterpret_cast<uint8_t*>(&value),
@@ -41,8 +40,7 @@ void PackagePreparator::PreparePackage() {
 
 //PackageSender
 
-PackageSender::PackageSender(PackagePreparator& pckg) : recvbuffer(4096), senderSize(sizeof(sender)), sock(INVALID_SOCKET) {
-    pckg_ = pckg;
+PackageSender::PackageSender(PackagePreparator& pckg) : recvbuffer(4096), senderSize(sizeof(sender)), sock(INVALID_SOCKET), pckg_(pckg) {
     pckg_.PreparePackage();
 }
 
@@ -63,28 +61,35 @@ void PackageSender::SendPackage() {
     if (sendto(sock, reinterpret_cast<const char*>(pckg_.GetBuffer().data()),
         static_cast<int>(pckg_.GetBuffer().size()), 0,
         reinterpret_cast<sockaddr*>(&server), sizeof(server)) < 0) {
-        cout << "Failed to send starting package. " << WSAGetLastError() << endl;
+        cout << "Failed to sendpackage." << WSAGetLastError() << endl;
         closesocket(sock);
         WSACleanup();
         return;
     }
-    cout << "Suceeded to send starting package..." << endl;
+    cout << "Suceeded to send package..." << endl;
 }
 
 void PackageSender::ReceivePackage() {
+
+    recvbuffer.resize(4096);
+
     bytesReceived = recvfrom(sock, reinterpret_cast<char*>(recvbuffer.data()),
         static_cast<int>(recvbuffer.size()), 0,
         reinterpret_cast<sockaddr*>(&sender), &senderSize);
     if (bytesReceived < 0) {
-        cout << "Failed to fetch reg application." << WSAGetLastError() << endl;
+        cout << "Failed to fetch." << WSAGetLastError() << endl;
         closesocket(sock);
         WSACleanup();
         return;
     }
-    cout << "Suceeded to fetch reg application..." << endl;
+    recvbuffer.resize(bytesReceived);
+    cout << "Suceeded to fetch..." << endl;
 }
 
 void PackageSender::CloseSocket() {
-    closesocket(sock);
-    WSACleanup();
+    if (sock != INVALID_SOCKET) {
+        closesocket(sock);
+        sock = INVALID_SOCKET;
+        WSACleanup();
+    }
 }

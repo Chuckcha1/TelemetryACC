@@ -177,6 +177,7 @@ EntryListReader::EntryListReader(const vector<uint8_t>& buffer) {
 }
 void EntryListReader::Initialize() {
 	recvbuffer.erase(recvbuffer.begin());
+	Cars.clear();
 	connectionId = ReadInt();
 	CarEntryCount = ReadUShort();
 	if (CarEntryCount > 0) {
