@@ -62,7 +62,7 @@ public:
 class RealTimeCarUpdateReader : public PackageParser {
 private:
 	uint8_t DriverCount;
-	uint8_t Gear;
+	int8_t Gear;
 	uint16_t TrackPosition;
 	uint16_t CarIndex;
 	uint16_t DriverIndex;

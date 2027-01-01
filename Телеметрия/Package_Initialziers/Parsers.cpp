@@ -106,7 +106,7 @@ void RealTimeCarUpdateReader::Initialize() {
 	CarIndex = ReadUShort();
 	DriverIndex = ReadUShort();
 	DriverCount = ReadByte();
-	Gear = ReadByte();
+	Gear = (int8_t)ReadByte() - 1;
 	WorldPosX = ReadFloat();
 	WorldPosY = ReadFloat();
 	Yaw = ReadFloat();

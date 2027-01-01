@@ -29,9 +29,9 @@ int Distribute(PackageSender& sender) {
 		}
 		case 2: {
 			//REALTIME_UPDATE
-			RealTimeUpdate realTimeUpdate(sender.GetBuffer());
-			realTimeUpdate.Initialize();
-			realTimeUpdate.Displayer();
+			RealTimeUpdateReader realTimeUpdateReader(sender.GetBuffer());
+			realTimeUpdateReader.Initialize();
+			realTimeUpdateReader.Displayer();
 			return 0;
 		}
 		case 3: {
@@ -81,7 +81,7 @@ bool IsKeyPressed() {
 }
 
 int main() {
-	PackagePreparator start_prep;
+	RegApplicationPackagePreparator start_prep;
 	PackageSender distributor(start_prep);
 	distributor.Initialize();
 	distributor.SendPackage();
@@ -102,7 +102,7 @@ int main() {
 		}
 		if (IsKeyPressed())
 			break;
-		this_thread::sleep_for(std::chrono::seconds(3));
+		/*this_thread::sleep_for(std::chrono::seconds(3));*/
 		system("cls");
 	}
 	UnRegPackageSender unreg;
