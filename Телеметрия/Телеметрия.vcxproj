@@ -139,6 +139,8 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Package_Initialziers\Enums_Structs\Enums.h" />
+    <ClCompile Include="Package_Initialziers\Enums_Structs\Structs.h" />
     <ClCompile Include="Package_Initialziers\BaseParser.cpp" />
     <ClCompile Include="Package_Initialziers\BaseParser.h" />
     <ClCompile Include="Main.cpp" />

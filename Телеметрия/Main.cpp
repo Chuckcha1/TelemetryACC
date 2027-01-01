@@ -3,8 +3,8 @@
 #include<winsock2.h>
 #include <vector>
 #include <iostream>
-#include <chrono>  // КРИТИЧЕСКИ ВАЖНО: для работы со временем (seconds, milliseconds)
-#include <thread>  // КРИТИЧЕСКИ ВАЖНО: для функции sleep_for
+#include <chrono>
+#include <thread>
 #include "Package_Initialziers/BaseParser.h"	
 #include "Package_Initialziers/Parsers.h"
 #include "Package_Senders/BaseSenders.h"
@@ -69,18 +69,22 @@ int Distribute(PackageSender& sender) {
 		}
 	}
 }
+bool IsKeyPressed() {
+	static bool wasPressed = false;
+
+	bool isPressed = (GetAsyncKeyState('E') & 0x8000) != 0;
+	bool justPressed = isPressed && !wasPressed;
+
+	wasPressed = isPressed;
+
+	return justPressed;
+}
 
 int main() {
 	PackagePreparator start_prep;
 	PackageSender distributor(start_prep);
 	distributor.Initialize();
-	distributor.SendPackage();/*
-	distributor.ReceivePackage();
-	for (int i = 0; i < 20; i++)
-	{
-		printf("%02X ", distributor.GetBuffer()[i]);
-	}*/
-	cout << endl;
+	distributor.SendPackage();
 	while (true) {
 
 		if (!distributor.ReceivePackage())
@@ -89,18 +93,23 @@ int main() {
 			if (Distribute(distributor) == -1) {
 				return -1;
 			}
+			cout << "Press E to exit..." << endl;
 		}
 		catch (const runtime_error& error) {
 			cerr << "Package parsing error: "
 				<< error.what() << endl;
+			break;
 		}
+		if (IsKeyPressed())
+			break;
 		this_thread::sleep_for(std::chrono::seconds(3));
 		system("cls");
-		
 	}
-	distributor.~PackageSender();
 	UnRegPackageSender unreg;
 	PackageSender cls(unreg);
+
+	cls.Initialize();
 	cls.SendPackage();
+	cls.CloseSocket();
 	return 1;
 }

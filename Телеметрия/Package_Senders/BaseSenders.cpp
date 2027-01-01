@@ -7,7 +7,7 @@ using namespace std; // В .cpp файле использовать namespace st
 
 //PackagePreparator
 
-unsigned char PackagePreparator::cid = 0;
+uint32_t PackagePreparator::cid = 0;
 
 void PackagePreparator::BufferInsertInt(int value) {
     sendbuffer.insert(sendbuffer.end(), reinterpret_cast<uint8_t*>(&value),

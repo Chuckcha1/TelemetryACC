@@ -84,7 +84,7 @@ public:
 	void Initialize() override;
 	void Displayer() override;
 };
-class TrackDataReader : PackageParser {
+class TrackDataReader : public PackageParser {
 private:
 	uint32_t cid;
 	TrackData data;
@@ -103,7 +103,7 @@ public:
 	void Initialize() override;
 	static std::vector<CarInfo> GetCars() { return Cars; }
 };
-class EntryListCarReader : PackageParser {
+class EntryListCarReader : public PackageParser {
 private:
 	uint16_t carId;
 	CarInfo carInfo;

@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\Structs.h_B91928D3F71AF8FD.ifc.dt.obj",
+            "outputs": [
+                "x64\\Debug\\Structs.h_B91928D3F71AF8FD.ifc.dt.module.json",
+                "x64\\Debug\\Structs.h_B91928D3F71AF8FD.ifc.dt.d.json",
+                "x64\\Debug\\Structs.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\diOc\\source\\repos\\Телеметрия\\Телеметрия\\Enums&Structs\\Structs.h",
+                    "source-path": "c:\\users\\dioc\\source\\repos\\телеметрия\\телеметрия\\enums&structs\\structs.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

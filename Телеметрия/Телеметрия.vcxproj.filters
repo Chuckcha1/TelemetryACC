@@ -21,37 +21,46 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="FileName.cpp">
+    <ClCompile Include="Package_Initialziers\BaseParser.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="BaseParser.h">
-      <Filter>Исходные файлы\Инициализаторы пакетов</Filter>
+    <ClCompile Include="Package_Initialziers\BaseParser.h">
+      <Filter>Файлы заголовков</Filter>
     </ClCompile>
-    <ClCompile Include="Parsers.h">
-      <Filter>Исходные файлы\Инициализаторы пакетов</Filter>
+    <ClCompile Include="Main.cpp">
+      <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="Parsers.cpp">
-      <Filter>Исходные файлы\Инициализаторы пакетов</Filter>
+    <ClCompile Include="Package_Senders\BaseSenders.cpp">
+      <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="BaseParser.cpp">
-      <Filter>Исходные файлы\Инициализаторы пакетов</Filter>
+    <ClCompile Include="Package_Senders\PackageSenders.cpp">
+      <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="BaseSenders.cpp">
-      <Filter>Исходные файлы\Отправители пакетов</Filter>
+    <ClCompile Include="Package_Initialziers\Parsers.cpp">
+      <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="PackageSenders.cpp">
-      <Filter>Исходные файлы\Отправители пакетов</Filter>
+    <ClCompile Include="Package_Initialziers\Parsers.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClCompile>
+    <ClCompile Include="Package_Initialziers\Enums_Structs\Structs.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClCompile>
+    <ClCompile Include="Package_Initialziers\Enums_Structs\Enums.h">
+      <Filter>Файлы заголовков</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="PackageInitializerbase" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BaseSenders.h">
-      <Filter>Исходные файлы\Отправители пакетов</Filter>
+    <ClInclude Include="Package_Senders\BaseSenders.h">
+      <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="PackageSenders.h">
-      <Filter>Исходные файлы\Отправители пакетов</Filter>
+    <ClInclude Include="Package_Senders\PackageSenders.h">
+      <Filter>Файлы заголовков</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="ToInitPackages.txt" />
   </ItemGroup>
 </Project>

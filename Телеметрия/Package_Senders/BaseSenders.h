@@ -15,13 +15,13 @@ public:
 
     // Короткий геттер можно оставить прямо тут
     const std::vector<uint8_t>& GetBuffer() const { return sendbuffer; }
-    void SetConnectionID(uint8_t conID) { cid = conID; }
+    void SetConnectionID(uint32_t conID) { cid = conID; }
 
     PackagePreparator() = default;
     virtual ~PackagePreparator() = default;
 protected:
     std::vector<uint8_t> sendbuffer;
-    static uint8_t cid;
+    static uint32_t cid;
 };
 
 #include <winsock2.h> 
