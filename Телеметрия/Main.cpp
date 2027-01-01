@@ -85,8 +85,14 @@ int main() {
 
 		if (!distributor.ReceivePackage())
 			return -1;
-		if (Distribute(distributor) == -1) {
-			return -1;
+		try {
+			if (Distribute(distributor) == -1) {
+				return -1;
+			}
+		}
+		catch (const runtime_error& error) {
+			cerr << "Package parsing error: "
+				<< error.what() << endl;
 		}
 		this_thread::sleep_for(std::chrono::seconds(3));
 		system("cls");

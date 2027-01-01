@@ -1,6 +1,7 @@
 #include <vector>
 #include <iostream>
 #include "Parsers.h"
+#include <iomanip>
 #pragma comment(lib, "ws2_32.lib")
 using namespace std;
 //RegPackageReader
@@ -38,8 +39,8 @@ uint32_t RegPackageReader::GetConnectionID(){
 //RealTimeUpdate
 void RealTimeUpdate::Initialize() {
 	recvbuffer.erase(recvbuffer.begin());
-	EventIndex = ReadShort();
-	SessionIndex = ReadShort();
+	EventIndex = ReadUShort();
+	SessionIndex = ReadUShort();
 	this->session = static_cast<SessionType>(ReadByte());
 	this->phase = static_cast<Phase>(ReadByte());
 	SessionTime = ReadFloat();
@@ -56,12 +57,18 @@ void RealTimeUpdate::Initialize() {
 	TimeOfDay = ReadFloat();
 	AmbientTemp = ReadByte();
 	TrackTemp = ReadByte();
-	Clouds = ReadFloat();
-	RainLevel = ReadFloat();
-	Wetness = ReadFloat();
+	Clouds = ReadByte() / 10.0f;
+	RainLevel = ReadByte() / 10.0f;
+	Wetness = ReadByte() / 10.0f;
 	BestSessionLap = ReadLap();
+
+	
 }
 void RealTimeUpdate::Displayer() {
+	double totalSeconds = TimeOfDay / 1000.0;
+	int hours = static_cast<int>(totalSeconds / 3600);
+	int minutes = static_cast<int>(totalSeconds / 60) % 60;
+	double seconds = totalSeconds - hours * 3600 - minutes * 60;
 	cout << "============== SESSION INFO ==============" << endl;
 	cout << "EventIndex: " << EventIndex << endl;
 	cout << "SessionIndex: " << SessionIndex << endl;
@@ -76,8 +83,11 @@ void RealTimeUpdate::Displayer() {
 		cout << "ReplaySessionTime: " << ReplaySessionTime << endl;
 		cout << "ReplayRemainingTime: " << ReplayRemainingTime << endl;
 	}
-	cout << "TimeOfDay: " << TimeOfDay << endl;
-	cout << "AmbientTemp: " << static_cast<int>(AmbientTemp) << endl;
+	cout << "TimeOfDay: "
+		<< setfill('0') << setw(2) << hours << ":"
+		<< setw(2) << minutes << ":"
+		<< fixed << setprecision(3) << setw(6) << seconds
+		<< endl;
 	cout << "TrackTemp: " << static_cast<int>(TrackTemp) << endl;
 	cout << "Clouds: " << Clouds << endl;
 	cout << "RainLevel: " << RainLevel << endl;
@@ -96,7 +106,7 @@ void RealTimeCarUpdate::Initialize() {
 	CarIndex = ReadUShort();
 	DriverIndex = ReadUShort();
 	DriverCount = ReadByte();
-	Gear = ReadByte() - 2;
+	Gear = ReadByte();
 	WorldPosX = ReadFloat();
 	WorldPosY = ReadFloat();
 	Yaw = ReadFloat();
