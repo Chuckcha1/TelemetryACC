@@ -28,14 +28,7 @@ void PackagePreparator::BufferInsertString(const string& value) {
     BufferInsertShort(length);
     sendbuffer.insert(sendbuffer.end(), value.begin(), value.end());
 }
-void PackagePreparator::PreparePackage() {
-    BufferInsertByte(1);
-    BufferInsertByte(4);
-    BufferInsertString("DintyuTelemetry");
-    BufferInsertString("bypass");
-    BufferInsertInt(100);
-    BufferInsertString("");
-}
+void PackagePreparator::PreparePackage() { }
 
 
 //PackageSender

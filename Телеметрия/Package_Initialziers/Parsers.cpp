@@ -36,8 +36,8 @@ void RegPackageReader::Displayer() {
 uint32_t RegPackageReader::GetConnectionID(){
 	return ConnectionId;
 }
-//RealTimeUpdate
-void RealTimeUpdate::Initialize() {
+//RealTimeUpdateReader
+void RealTimeUpdateReader::Initialize() {
 	recvbuffer.erase(recvbuffer.begin());
 	EventIndex = ReadUShort();
 	SessionIndex = ReadUShort();
@@ -46,9 +46,9 @@ void RealTimeUpdate::Initialize() {
 	SessionTime = ReadFloat();
 	SessionEndTime = ReadFloat();
 	FocusedCarIndex = ReadInt();
-	ActiveCameraSet = RealTimeUpdate::ReadString();
-	ActiveCamera = RealTimeUpdate::ReadString();
-	CurrentHudPage = RealTimeUpdate::ReadString();
+	ActiveCameraSet = ReadString();
+	ActiveCamera = ReadString();
+	CurrentHudPage = ReadString();
 	IsReplayPlaying = ReadByte();
 	if (IsReplayPlaying) {
 		ReplaySessionTime = ReadFloat();
@@ -64,7 +64,7 @@ void RealTimeUpdate::Initialize() {
 
 	
 }
-void RealTimeUpdate::Displayer() {
+void RealTimeUpdateReader::Displayer() {
 	double totalSeconds = TimeOfDay / 1000.0;
 	int hours = static_cast<int>(totalSeconds / 3600);
 	int minutes = static_cast<int>(totalSeconds / 60) % 60;
@@ -94,14 +94,14 @@ void RealTimeUpdate::Displayer() {
 	cout << "Wetness: " << Wetness << endl;
 
 }
-RealTimeUpdate::RealTimeUpdate(const vector<uint8_t>& buffer) {
+RealTimeUpdateReader::RealTimeUpdateReader(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
 }
-//RealTimeCarUpdate
-RealTimeCarUpdate::RealTimeCarUpdate(const vector<uint8_t>& buffer) {
+//RealTimeCarUpdateReader
+RealTimeCarUpdateReader::RealTimeCarUpdateReader(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
 }
-void RealTimeCarUpdate::Initialize() {
+void RealTimeCarUpdateReader::Initialize() {
 	recvbuffer.erase(recvbuffer.begin());
 	CarIndex = ReadUShort();
 	DriverIndex = ReadUShort();
@@ -122,7 +122,7 @@ void RealTimeCarUpdate::Initialize() {
 	this->LastLap = ReadLap();
 	this->CurrentLap = ReadLap();
 }
-void RealTimeCarUpdate::Displayer() {
+void RealTimeCarUpdateReader::Displayer() {
 	cout << "============== CAR/DRIVER INFO ==============" << endl;
 	cout << "CarIndex: " << CarIndex << endl;
 	cout << "DriverIndex: " << DriverIndex << endl;

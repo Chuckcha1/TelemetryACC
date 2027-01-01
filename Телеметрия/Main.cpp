@@ -36,9 +36,9 @@ int Distribute(PackageSender& sender) {
 		}
 		case 3: {
 			//REALTIME_CAR_UPDATE
-			RealTimeCarUpdate realTimeCarUpdate(sender.GetBuffer());
-			realTimeCarUpdate.Initialize();
-			realTimeCarUpdate.Displayer();
+			RealTimeCarUpdateReader realTimeCarUpdateReader(sender.GetBuffer());
+			realTimeCarUpdateReader.Initialize();
+			realTimeCarUpdateReader.Displayer();
 			return 0;
 		}
 		case 4: {

@@ -17,7 +17,7 @@ public:
 	void Displayer() override;
 	static uint32_t GetConnectionID();
 };
-class RealTimeUpdate : public PackageParser {
+class RealTimeUpdateReader : public PackageParser {
 private:
 	
 	// Общие данные:
@@ -55,11 +55,11 @@ private:
 	// Данные круга:
 	LapInfo BestSessionLap;
 public:
-	RealTimeUpdate(const std::vector<uint8_t>& buffer);
+	RealTimeUpdateReader(const std::vector<uint8_t>& buffer);
 	void Initialize() override;
 	void Displayer() override;
 };
-class RealTimeCarUpdate : public PackageParser {
+class RealTimeCarUpdateReader : public PackageParser {
 private:
 	uint8_t DriverCount;
 	uint8_t Gear;
@@ -80,7 +80,7 @@ private:
 	LapInfo LastLap;
 	LapInfo CurrentLap;
 public:
-	RealTimeCarUpdate(const std::vector<uint8_t>& buffer);
+	RealTimeCarUpdateReader(const std::vector<uint8_t>& buffer);
 	void Initialize() override;
 	void Displayer() override;
 };
