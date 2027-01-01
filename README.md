@@ -15,11 +15,11 @@ RegPackageReader    RealTimeUpdateReader    RealTimeCarUpdateReader    EntryList
 PackageParser содержит в себе общие для каждого обработчика методы для чтения пакетов.
 ### Отправители
 ```text
-                                                              PackageSender и PackagePreparator 
-                                          (взаимосвязанные классы, PackagePreparator - базовый класс для отправителей)
-                                                                              |
-                                                                   -----------|-----------
-                                                                   |                     |
-                                                       RegApplicationPackageSender     UnRegPackageSender
+                                              PackageSender и PackagePreparator 
+                        (взаимосвязанные классы, PackagePreparator - базовый класс для отправителей)
+                                                            |
+                                                 -----------|-------------
+                                                 |                       |
+                                  RegApplicationPackageSender     UnRegPackageSender
 ```
 PackagePreparator содержит в себе методы для заполнения буфера данными, которые необходимо передать на сервер. PackageSender реализует отправку пакетов на сервер ACC.
