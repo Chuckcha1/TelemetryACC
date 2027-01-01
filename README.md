@@ -13,6 +13,7 @@
 RegPackageReader    RealTimeUpdateReader    RealTimeCarUpdateReader    EntryListReader    TrackDataReader    EntryListCarReader    BroadcastingEventReader
 ```
 PackageParser содержит в себе общие для каждого обработчика методы для чтения пакетов.
+### Отправители
 ```text
                                                               PackageSender и PackagePreparator 
                                           (взаимосвязанные классы, PackagePreparator - базовый класс для отправителей)
