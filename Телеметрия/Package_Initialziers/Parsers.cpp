@@ -14,7 +14,6 @@ void RegPackageReader::Initialize(const vector<uint8_t>& buffer) {
 	ConnectionSuccess = ReadByte();
 	IsReadOnly = ReadByte();
 	ErrorMessage = ReadString();
-	this->Displayer();
 }
 int RegPackageReader::ConnectionChecker() {
 	if(ConnectionSuccess == 0) {
@@ -60,7 +59,6 @@ void RealTimeUpdateReader::Initialize(const vector<uint8_t>& buffer) {
 	RainLevel = ReadByte() / 10.0f;
 	Wetness = ReadByte() / 10.0f;
 	BestSessionLap = ReadLap();
-	this->Displayer();
 }
 void RealTimeUpdateReader::Displayer() {
 	double totalSeconds = TimeOfDay / 1000.0;
@@ -114,8 +112,6 @@ void RealTimeCarUpdateReader::Initialize(const vector<uint8_t>& buffer) {
 	this->BestSessionLap = ReadLap();
 	this->LastLap = ReadLap();
 	this->CurrentLap = ReadLap();
-	
-	this->Displayer();
 }
 void RealTimeCarUpdateReader::Displayer() {
 	cout << "============== CAR/DRIVER INFO ==============" << endl;

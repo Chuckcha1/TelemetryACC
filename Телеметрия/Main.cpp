@@ -85,12 +85,16 @@ int main() {
 	PackageSender distributor(start_prep);
 	distributor.Initialize();
 	distributor.SendPackage();
-
+	PackageDispatcher dispatcher;
 	while (true) {
-		distributor.ReceivePackage();
-		PackageDispatcher dispatcher;
 		try {
-			dispatcher.Dispatch(distributor.GetBuffer());
+			if (!distributor.ReceivePackage())
+				break;
+			if (!dispatcher.Dispatch(distributor.GetBuffer())) {
+				cerr << "Unknown package ID: "
+					<< static_cast<int>(distributor.GetBuffer()[0])
+					<< endl;
+			}
 			cout << "Press E to exit..." << endl;
 		}
 		catch (const runtime_error& error) {
@@ -100,7 +104,7 @@ int main() {
 		}
 		if (IsKeyPressed())
 			break;
-		this_thread::sleep_for(std::chrono::seconds(3));
+		/*this_thread::sleep_for(std::chrono::seconds(3));*/
 		system("cls");
 	}
 	UnRegPackageSender unreg;
