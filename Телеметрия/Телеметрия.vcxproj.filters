@@ -59,6 +59,9 @@
     <ClInclude Include="Package_Senders\PackageSenders.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="Package_Initialziers\PackageDispatcher.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="ToInitPackages.txt" />

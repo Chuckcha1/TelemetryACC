@@ -6,17 +6,15 @@
 using namespace std;
 //RegPackageReader
 uint32_t RegPackageReader::ConnectionId = 0;
-
-RegPackageReader::RegPackageReader(const vector<uint8_t>& buffer) {
+void RegPackageReader::Initialize(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
-}
-void RegPackageReader::Initialize() {
 	position = 0;
 	Messagetype = ReadByte();
 	ConnectionId = ReadInt();
 	ConnectionSuccess = ReadByte();
 	IsReadOnly = ReadByte();
 	ErrorMessage = ReadString();
+	this->Displayer();
 }
 int RegPackageReader::ConnectionChecker() {
 	if(ConnectionSuccess == 0) {
@@ -37,7 +35,8 @@ uint32_t RegPackageReader::GetConnectionID(){
 	return ConnectionId;
 }
 //RealTimeUpdateReader
-void RealTimeUpdateReader::Initialize() {
+void RealTimeUpdateReader::Initialize(const vector<uint8_t>& buffer) {
+	recvbuffer = buffer;
 	recvbuffer.erase(recvbuffer.begin());
 	EventIndex = ReadUShort();
 	SessionIndex = ReadUShort();
@@ -61,8 +60,7 @@ void RealTimeUpdateReader::Initialize() {
 	RainLevel = ReadByte() / 10.0f;
 	Wetness = ReadByte() / 10.0f;
 	BestSessionLap = ReadLap();
-
-	
+	this->Displayer();
 }
 void RealTimeUpdateReader::Displayer() {
 	double totalSeconds = TimeOfDay / 1000.0;
@@ -94,14 +92,9 @@ void RealTimeUpdateReader::Displayer() {
 	cout << "Wetness: " << Wetness << endl;
 
 }
-RealTimeUpdateReader::RealTimeUpdateReader(const vector<uint8_t>& buffer) {
-	recvbuffer = buffer;
-}
 //RealTimeCarUpdateReader
-RealTimeCarUpdateReader::RealTimeCarUpdateReader(const vector<uint8_t>& buffer) {
+void RealTimeCarUpdateReader::Initialize(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
-}
-void RealTimeCarUpdateReader::Initialize() {
 	recvbuffer.erase(recvbuffer.begin());
 	CarIndex = ReadUShort();
 	DriverIndex = ReadUShort();
@@ -121,6 +114,8 @@ void RealTimeCarUpdateReader::Initialize() {
 	this->BestSessionLap = ReadLap();
 	this->LastLap = ReadLap();
 	this->CurrentLap = ReadLap();
+	
+	this->Displayer();
 }
 void RealTimeCarUpdateReader::Displayer() {
 	cout << "============== CAR/DRIVER INFO ==============" << endl;
@@ -141,9 +136,6 @@ void RealTimeCarUpdateReader::Displayer() {
 	cout << "Laps stats are to be parsed." << endl;
 }
 //TrackDataReader
-TrackDataReader::TrackDataReader(const std::vector<uint8_t>& buffer) {
-	recvbuffer = buffer;
-}
 TrackData TrackDataReader::ReadTrackData() {
 	TrackData data;
 	uint8_t CameraSetCount;
@@ -172,20 +164,17 @@ TrackData TrackDataReader::ReadTrackData() {
 	}
 	return data;
 }
-void TrackDataReader::Initialize() {
+void TrackDataReader::Initialize(const vector<uint8_t>& buffer) {
+	recvbuffer = buffer;
 	recvbuffer.erase(recvbuffer.begin());
 	cid = ReadInt();
 	data = ReadTrackData();
 }
-
 //EntryListReader
 int32_t EntryListReader::connectionId = RegPackageReader::GetConnectionID();
 std::vector<CarInfo> EntryListReader::Cars;
-
-EntryListReader::EntryListReader(const vector<uint8_t>& buffer) {
+void EntryListReader::Initialize(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
-}
-void EntryListReader::Initialize() {
 	recvbuffer.erase(recvbuffer.begin());
 	Cars.clear();
 	connectionId = ReadInt();
@@ -197,11 +186,8 @@ void EntryListReader::Initialize() {
 	}
 }
 //EntryListCarReader
-EntryListCarReader::EntryListCarReader(const vector<uint8_t>& buffer) {
+void EntryListCarReader::Initialize(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
-}
-void EntryListCarReader::Initialize() {
-	// Эта строка нужна, так как первый байт уже считывается дистрибьютером, но в инициализаторе все еще учитывается, что приводит к сдвигу данных
 	recvbuffer.erase(recvbuffer.begin()); 
 	
 	carId = ReadUShort();

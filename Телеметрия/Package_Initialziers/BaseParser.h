@@ -23,7 +23,7 @@ protected:
 public:
     PackageParser() = default;
     virtual ~PackageParser() = default;
-    virtual void Initialize() {}
+    virtual void Initialize(const std::vector<uint8_t>& buffer) {}
     virtual int ConnectionChecker() { return 0; }
     virtual void Displayer() {}
 

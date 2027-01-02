@@ -11,8 +11,8 @@ private:
 	std::string ErrorMessage;
 
 public:
-	RegPackageReader(const std::vector<uint8_t>& buffer);
-	void Initialize() override;
+	RegPackageReader() = default;
+	void Initialize(const std::vector<uint8_t>& buffer) override;
 	int ConnectionChecker() override;
 	void Displayer() override;
 	static uint32_t GetConnectionID();
@@ -55,8 +55,8 @@ private:
 	// Данные круга:
 	LapInfo BestSessionLap;
 public:
-	RealTimeUpdateReader(const std::vector<uint8_t>& buffer);
-	void Initialize() override;
+	RealTimeUpdateReader() = default;
+	void Initialize(const std::vector<uint8_t>& buffer) override;
 	void Displayer() override;
 };
 class RealTimeCarUpdateReader : public PackageParser {
@@ -80,8 +80,8 @@ private:
 	LapInfo LastLap;
 	LapInfo CurrentLap;
 public:
-	RealTimeCarUpdateReader(const std::vector<uint8_t>& buffer);
-	void Initialize() override;
+	RealTimeCarUpdateReader() = default;
+	void Initialize(const std::vector<uint8_t>& buffer) override;
 	void Displayer() override;
 };
 class TrackDataReader : public PackageParser {
@@ -89,8 +89,8 @@ private:
 	uint32_t cid;
 	TrackData data;
 public:
-	TrackDataReader(const std::vector<uint8_t>& buffer);
-	void Initialize() override;
+	TrackDataReader() = default;
+	void Initialize(const std::vector<uint8_t>& buffer) override;
 	TrackData ReadTrackData();
 };
 class EntryListReader : public PackageParser {
@@ -98,9 +98,9 @@ private:
 	static int32_t connectionId;
 	uint16_t CarEntryCount;
 public:
+	EntryListReader() = default;
 	static std::vector<CarInfo> Cars;
-	EntryListReader(const std::vector<uint8_t>& buffer);
-	void Initialize() override;
+	void Initialize(const std::vector<uint8_t>& buffer) override;
 	static std::vector<CarInfo> GetCars() { return Cars; }
 };
 class EntryListCarReader : public PackageParser {
@@ -109,6 +109,6 @@ private:
 	CarInfo carInfo;
 	uint8_t DriversOnCarCount;
 public:
-	EntryListCarReader(const std::vector<uint8_t>& buffer);
-	void Initialize() override;
+	EntryListCarReader() = default;
+	void Initialize(const std::vector<uint8_t>& buffer) override;
 };

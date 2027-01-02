@@ -153,6 +153,7 @@
     <None Include="PackageInitializerbase" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Package_Initialziers\PackageDispatcher.h" />
     <ClInclude Include="Package_Senders\BaseSenders.h" />
     <ClInclude Include="Package_Senders\PackageSenders.h" />
   </ItemGroup>

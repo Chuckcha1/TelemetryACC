@@ -5,70 +5,70 @@
 #include <iostream>
 #include <chrono>
 #include <thread>
-#include "Package_Initialziers/BaseParser.h"	
-#include "Package_Initialziers/Parsers.h"
+#include "Package_Initialziers/PackageDispatcher.h"
 #include "Package_Senders/BaseSenders.h"
 #include "Package_Senders/PackageSenders.h"
 #pragma comment(lib, "ws2_32.lib")
 using namespace std;
 
-int Distribute(PackageSender& sender) {
-	switch (sender.GetBuffer()[0]) {
-		case 1: {
-			//REGISTRATION_RESULT
-			RegPackageReader regReader(sender.GetBuffer());
-			regReader.Initialize();
-			if (regReader.ConnectionChecker() == -1) {
-				sender.CloseSocket();
-				return -1;
-			}
-			PackagePreparator preparator;
-			preparator.SetConnectionID(regReader.GetConnectionID());
-			regReader.Displayer();
-			return 0;
-		}
-		case 2: {
-			//REALTIME_UPDATE
-			RealTimeUpdateReader realTimeUpdateReader(sender.GetBuffer());
-			realTimeUpdateReader.Initialize();
-			realTimeUpdateReader.Displayer();
-			return 0;
-		}
-		case 3: {
-			//REALTIME_CAR_UPDATE
-			RealTimeCarUpdateReader realTimeCarUpdateReader(sender.GetBuffer());
-			realTimeCarUpdateReader.Initialize();
-			realTimeCarUpdateReader.Displayer();
-			return 0;
-		}
-		case 4: {
-			//ENTRY_LIST
-			EntryListReader entryListReader(sender.GetBuffer());
-			entryListReader.Initialize();
-			return 0;
-		}
-		case 5: {
-			//TRACK_DATA
-			TrackDataReader trackDataReader(sender.GetBuffer());
-			trackDataReader.Initialize();
-			return 0;
-		}
-		case 6: {
-			//ENTRY_LIST_CAR
-			EntryListCarReader entryListCarReader(sender.GetBuffer());
-			entryListCarReader.Initialize();
-			return 0;
-		}
-		case 7: {
-			//BROADCASTING_EVENT
-			return 0;
-		}
-		default: {
-			cout << "Unknown/empty package. Disrubition halted.";
-			return -1;
-		}
-	}
-}
+//int Distribute(PackageSender& sender) {
+//	//Можно сделать что-то по типу хеш-таблицы через ключ(значение первого байта) - значение (ссылка на функцию определенного парсера)
+//	switch (sender.GetBuffer()[0]) {
+//		case 1: {
+//			//REGISTRATION_RESULT
+//			RegPackageReader regReader(sender.GetBuffer());
+//			regReader.Initialize();
+//			if (regReader.ConnectionChecker() == -1) {
+//				sender.CloseSocket();
+//				return -1;
+//			}
+//			PackagePreparator preparator;
+//			preparator.SetConnectionID(regReader.GetConnectionID());
+//			regReader.Displayer();
+//			return 0;
+//		}
+//		case 2: {
+//			//REALTIME_UPDATE
+//			RealTimeUpdateReader realTimeUpdateReader(sender.GetBuffer());
+//			realTimeUpdateReader.Initialize();
+//			realTimeUpdateReader.Displayer();
+//			return 0;
+//		}
+//		case 3: {
+//			//REALTIME_CAR_UPDATE
+//			RealTimeCarUpdateReader realTimeCarUpdateReader(sender.GetBuffer());
+//			realTimeCarUpdateReader.Initialize();
+//			realTimeCarUpdateReader.Displayer();
+//			return 0;
+//		}
+//		case 4: {
+//			//ENTRY_LIST
+//			EntryListReader entryListReader(sender.GetBuffer());
+//			entryListReader.Initialize();
+//			return 0;
+//		}
+//		case 5: {
+//			//TRACK_DATA
+//			TrackDataReader trackDataReader(sender.GetBuffer());
+//			trackDataReader.Initialize();
+//			return 0;
+//		}
+//		case 6: {
+//			//ENTRY_LIST_CAR
+//			EntryListCarReader entryListCarReader(sender.GetBuffer());
+//			entryListCarReader.Initialize();
+//			return 0;
+//		}
+//		case 7: {
+//			//BROADCASTING_EVENT
+//			return 0;
+//		}
+//		default: {
+//			cout << "Unknown/empty package. Disrubition halted.";
+//			return -1;
+//		}
+//	}
+//}
 bool IsKeyPressed() {
 	static bool wasPressed = false;
 
@@ -85,14 +85,12 @@ int main() {
 	PackageSender distributor(start_prep);
 	distributor.Initialize();
 	distributor.SendPackage();
-	while (true) {
 
-		if (!distributor.ReceivePackage())
-			return -1;
+	while (true) {
+		distributor.ReceivePackage();
+		PackageDispatcher dispatcher;
 		try {
-			if (Distribute(distributor) == -1) {
-				return -1;
-			}
+			dispatcher.Dispatch(distributor.GetBuffer());
 			cout << "Press E to exit..." << endl;
 		}
 		catch (const runtime_error& error) {
@@ -102,7 +100,7 @@ int main() {
 		}
 		if (IsKeyPressed())
 			break;
-		/*this_thread::sleep_for(std::chrono::seconds(3));*/
+		this_thread::sleep_for(std::chrono::seconds(3));
 		system("cls");
 	}
 	UnRegPackageSender unreg;
