@@ -43,23 +43,23 @@ void PackageSender::Initialize() {
     server.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
 
     if (WSAStartup(MAKEWORD(2, 2), &wsa) != 0) {
-        cout << "Failed to start." << endl;
+        std::cout << "Failed to start." << endl;
         return;
     }
     sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
-    cout << "Succeeded to start..." << endl;
+    std::cout << "Succeeded to start..." << endl;
 }
 
 void PackageSender::SendPackage() {
     if (sendto(sock, reinterpret_cast<const char*>(pckg_.GetBuffer().data()),
         static_cast<int>(pckg_.GetBuffer().size()), 0,
         reinterpret_cast<sockaddr*>(&server), sizeof(server)) < 0) {
-        cout << "Failed to sendpackage." << WSAGetLastError() << endl;
+        std::cout << "Failed to sendpackage." << WSAGetLastError() << endl;
         closesocket(sock);
         WSACleanup();
         return;
     }
-    cout << "Suceeded to send package..." << endl;
+    std::cout << "Suceeded to send package..." << endl;
 }
 
 bool PackageSender::ReceivePackage() {
@@ -70,13 +70,13 @@ bool PackageSender::ReceivePackage() {
         static_cast<int>(recvbuffer.size()), 0,
         reinterpret_cast<sockaddr*>(&sender), &senderSize);
     if (bytesReceived < 0) {
-        cout << "Failed to fetch." << WSAGetLastError() << endl;
+        std::cout << "Failed to fetch." << WSAGetLastError() << endl;
         closesocket(sock);
         WSACleanup();
         return false;
     }
     recvbuffer.resize(bytesReceived);
-    cout << "Suceeded to fetch..." << endl;
+    std::cout << "Suceeded to fetch..." << endl;
     return true;
 }
 

@@ -10,8 +10,8 @@ public:
     std::vector<int32_t> Splits;
     uint16_t CarIndex = 0;
     uint16_t DriverIndex = 0;
-    uint8_t IsInvalid = 0;
-    uint8_t IsValidForBest = 0;
+    bool  IsInvalid = 0;
+    bool  IsValidForBest = 0;
     LapType Type = Error;
 };
 struct DriverInfo {
@@ -25,7 +25,7 @@ struct TrackData {
 public:
     std::string TrackName{};
     int TrackID = 0;
-    float TrackMeters = 0;
+    int32_t TrackMeters = 0;
     std::map<std::string, std::vector<std::string>> CameraSets;
     std::vector<std::string> HUDPages;
 };

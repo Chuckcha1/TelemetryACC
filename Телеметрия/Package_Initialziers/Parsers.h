@@ -88,10 +88,13 @@ class TrackDataReader : public PackageParser {
 private:
 	uint32_t cid;
 	TrackData data;
+	uint8_t CameraSetCount;
 public:
 	TrackDataReader() = default;
-	void Initialize(const std::vector<uint8_t>& buffer) override;
 	TrackData ReadTrackData();
+	void Initialize(const std::vector<uint8_t>& buffer) override;
+	void Displayer() override;
+	
 };
 class EntryListReader : public PackageParser {
 private:
@@ -100,8 +103,9 @@ private:
 public:
 	EntryListReader() = default;
 	static std::vector<CarInfo> Cars;
-	void Initialize(const std::vector<uint8_t>& buffer) override;
 	static std::vector<CarInfo> GetCars() { return Cars; }
+	void Initialize(const std::vector<uint8_t>& buffer) override;
+	void Displayer() override;
 };
 class EntryListCarReader : public PackageParser {
 private:
@@ -111,4 +115,5 @@ private:
 public:
 	EntryListCarReader() = default;
 	void Initialize(const std::vector<uint8_t>& buffer) override;
+	void Displayer() override;
 };
