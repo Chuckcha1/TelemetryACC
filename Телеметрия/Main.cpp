@@ -50,9 +50,8 @@ int main() {
 	}
 	UnRegPackageSender unreg;
 	PackageSender cls(unreg);
-
 	cls.Initialize();
 	cls.SendPackage();
 	cls.CloseSocket();
-	return 1;
+	return 0;
 }

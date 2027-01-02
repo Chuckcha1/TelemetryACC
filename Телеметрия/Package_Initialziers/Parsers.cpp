@@ -99,7 +99,7 @@ void RealTimeCarUpdateReader::Initialize(const vector<uint8_t>& buffer) {
 	CarIndex = ReadUShort();
 	DriverIndex = ReadUShort();
 	DriverCount = ReadByte();
-	Gear = (int8_t)ReadByte() - 1;
+	Gear = static_cast<int8_t>(ReadByte()) - 1;;
 	WorldPosX = ReadFloat();
 	WorldPosY = ReadFloat();
 	Yaw = ReadFloat();
@@ -165,7 +165,7 @@ void TrackDataReader::Initialize(const vector<uint8_t>& buffer) {
 	position = 0;
 	recvbuffer.erase(recvbuffer.begin());
 	cid = ReadInt();
-	data = ReadTrackData();
+	ReadTrackData();
 }
 void TrackDataReader::Displayer() {
 	cout << "============== TRACK DATA ==============" << endl;

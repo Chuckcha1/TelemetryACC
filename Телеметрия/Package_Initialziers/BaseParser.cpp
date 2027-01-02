@@ -16,8 +16,8 @@ int32_t PackageParser::ReadInt() {
     return value;
 }
 
-int8_t PackageParser::ReadByte() {
-    int8_t value;
+uint8_t PackageParser::ReadByte() {
+    uint8_t value;
     if (position > recvbuffer.size() || sizeof(value) > recvbuffer.size() - position)
     {
         throw runtime_error("Attempt to read past the end of package buffer!");

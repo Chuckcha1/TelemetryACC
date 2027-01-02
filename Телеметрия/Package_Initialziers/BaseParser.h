@@ -13,7 +13,7 @@ protected:
     int position = 0;
     std::vector<uint8_t> recvbuffer;
 	int32_t ReadInt();
-    int8_t ReadByte();
+    uint8_t ReadByte();
     int16_t ReadShort();
     uint16_t ReadUShort();
     float ReadFloat();
