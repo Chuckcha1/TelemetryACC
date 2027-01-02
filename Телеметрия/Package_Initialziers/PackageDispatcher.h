@@ -20,7 +20,7 @@ public:
         handlers_.emplace(1, [this](const auto& buffer) {
             regReader_.Initialize(buffer);
             if (regReader_.ConnectionChecker() == -1) {
-                sender.CloseSocket();
+                throw std::runtime_error("Connection lost!");
                 return -1;
             }
             regReader_.Displayer();
@@ -61,7 +61,16 @@ public:
         if (it == handlers_.end())
             return false;
 
-        it->second(buffer);
+        try {
+            it->second(buffer);
+        }
+        catch (const std::exception& error) {
+            throw std::runtime_error(
+                "Packet ID: " + std::to_string(key) +
+                ", Size: " + std::to_string(buffer.size()) +
+                ". " + error.what()
+            );
+        }
         return true;
     }
 };

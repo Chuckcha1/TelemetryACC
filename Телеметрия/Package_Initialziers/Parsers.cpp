@@ -36,6 +36,7 @@ uint32_t RegPackageReader::GetConnectionID(){
 //RealTimeUpdateReader
 void RealTimeUpdateReader::Initialize(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
+	position = 0;
 	recvbuffer.erase(recvbuffer.begin());
 	EventIndex = ReadUShort();
 	SessionIndex = ReadUShort();
@@ -93,6 +94,7 @@ void RealTimeUpdateReader::Displayer() {
 //RealTimeCarUpdateReader
 void RealTimeCarUpdateReader::Initialize(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
+	position = 0;
 	recvbuffer.erase(recvbuffer.begin());
 	CarIndex = ReadUShort();
 	DriverIndex = ReadUShort();
@@ -133,13 +135,11 @@ void RealTimeCarUpdateReader::Displayer() {
 }
 //TrackDataReader
 TrackData TrackDataReader::ReadTrackData() {
-	TrackData data;
-	uint8_t CameraSetCount;
 	uint8_t HUDPagesCount;
 
 	data.TrackName = ReadString();
 	data.TrackID = ReadInt();
-	data.TrackMeters = ReadFloat();
+	data.TrackMeters = ReadInt();
 	data.TrackMeters = data.TrackMeters > 0 ? data.TrackMeters : -1;
 	CameraSetCount = ReadByte();
 	for (uint8_t i = 0; i < CameraSetCount; i++) {
@@ -162,15 +162,42 @@ TrackData TrackDataReader::ReadTrackData() {
 }
 void TrackDataReader::Initialize(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
+	position = 0;
 	recvbuffer.erase(recvbuffer.begin());
 	cid = ReadInt();
 	data = ReadTrackData();
+}
+void TrackDataReader::Displayer() {
+	cout << "============== TRACK DATA ==============" << endl;
+
+	cout << "ConnectionId: " << cid << endl;
+	cout << "TrackName: " << data.TrackName << endl;
+	cout << "TrackID: " << data.TrackID << endl;
+	cout << "TrackMeters: " << data.TrackMeters << endl;
+	cout << "CameraSetCount: " << static_cast<int>(CameraSetCount) << endl;
+
+	cout << "\nCamera sets:" << endl;
+
+	for (const auto& [setName, cameras] : data.CameraSets) {
+		cout << "  Camera set: " << setName << endl;
+
+		for (const auto& camera : cameras) {
+			cout << "    Camera: " << camera << endl;
+		}
+	}
+
+	cout << "\nHUD pages:" << endl;
+
+	for (const auto& page : data.HUDPages) {
+		cout << "  " << page << endl;
+	}
 }
 //EntryListReader
 int32_t EntryListReader::connectionId = RegPackageReader::GetConnectionID();
 std::vector<CarInfo> EntryListReader::Cars;
 void EntryListReader::Initialize(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
+	position = 0;
 	recvbuffer.erase(recvbuffer.begin());
 	Cars.clear();
 	connectionId = ReadInt();
@@ -181,9 +208,20 @@ void EntryListReader::Initialize(const vector<uint8_t>& buffer) {
 		}
 	}
 }
+void EntryListReader::Displayer() {
+	cout << "============== ENTRY LIST ==============" << endl;
+
+	cout << "ConnectionId: " << connectionId << endl;
+	cout << "CarEntryCount: " << Cars.size() << endl;
+
+	for (const auto& car : Cars) {
+		cout << "CarIndex: " << car.CarIndex << endl;
+	}
+}
 //EntryListCarReader
 void EntryListCarReader::Initialize(const vector<uint8_t>& buffer) {
 	recvbuffer = buffer;
+	position = 0;
 	recvbuffer.erase(recvbuffer.begin()); 
 	
 	carId = ReadUShort();
@@ -211,5 +249,40 @@ void EntryListCarReader::Initialize(const vector<uint8_t>& buffer) {
 		driver.Category = (DriverCategories)ReadByte(); // Platinum = 3, Gold = 2, Silver = 1, Bronze = 0
 		driver.DrNationality = (Nationalities)ReadUShort();
 		it->Drivers.push_back(driver);
+	}
+}
+void EntryListCarReader::Displayer() {
+	auto it = std::find_if(
+		EntryListReader::Cars.begin(),
+		EntryListReader::Cars.end(),
+		[this](const CarInfo& car) {
+			return car.CarIndex == carId;
+		}
+	);
+
+	if (it == EntryListReader::Cars.end()) {
+		cout << "Car not found in EntryList!" << endl;
+		return;
+	}
+
+	cout << "============== ENTRY LIST CAR ==============" << endl;
+
+	cout << "CarIndex: " << it->CarIndex << endl;
+	cout << "CarModelType: " << static_cast<int>(it->CarModelType) << endl;
+	cout << "TeamName: " << it->TeamName << endl;
+	cout << "RaceNumber: " << it->RaceNumber << endl;
+	cout << "CupCategory: " << static_cast<int>(it->CupCategory) << endl;
+	cout << "CurrentDriverIndex: " << it->CurrentDriverIndex << endl;
+	cout << "Nationality: " << static_cast<int>(it->Nationality) << endl;
+
+	cout << "\nDrivers count: " << it->Drivers.size() << endl;
+
+	for (const auto& driver : it->Drivers) {
+		cout << "\n  Driver:" << endl;
+		cout << "    FirstName: " << driver.FirstName << endl;
+		cout << "    LastName: " << driver.LastName << endl;
+		cout << "    ShortName: " << driver.ShortName << endl;
+		cout << "    Category: " << static_cast<int>(driver.Category) << endl;
+		cout << "    Nationality: " << static_cast<int>(driver.DrNationality) << endl;
 	}
 }
